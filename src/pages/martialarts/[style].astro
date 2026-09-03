@@ -43,12 +43,15 @@ const { html } = renderStylePage(styleData);
           <div set:html={html.toc}></div>
 
           <main class="space-y-16">
-            <div set:html={html.techniques}></div>
-            <div set:html={html.physical}></div>
-            <div set:html={html.knowledge}></div>
-            <div set:html={html.equipment}></div>
-            <div set:html={html.drills}></div>
-            <div set:html={html.tips}></div>
+            <div set:html={html.techniques || ''}></div>
+            <div set:html={html.precision || ''}></div>
+            <div set:html={html.meta || ''}></div>
+            <div set:html={html.recovery || ''}></div>
+            <div set:html={html.physical || ''}></div>
+            <div set:html={html.knowledge || ''}></div>
+            <div set:html={html.equipment || ''}></div>
+            <div set:html={html.drills || ''}></div>
+            <div set:html={html.tips || ''}></div>
           </main>
         </div>
       </div>
