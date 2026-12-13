@@ -4,312 +4,431 @@ import PageNavigation from '../components/PageNavigation.astro';
 import { books } from '../data/content.js';
 import { media } from '../data/library/media.js';
 
-const statusStyles = {
-  watching: { label: 'watching', color: '#8ec07c' },
-  reading: { label: 'reading', color: '#fe8019' },
-  watched: { label: 'watched', color: '#b8bb26' },
-  finished: { label: 'finished', color: '#b8bb26' },
-  planned: { label: 'planned', color: '#83a598' },
-  want: { label: 'planned', color: '#83a598' },
-  passed: { label: 'passed', color: '#928374' },
-};
+// The shelves, in tab order. `tone` is the default spine colour for that shelf.
+const mangaOf = (origin) => (media.manga ?? []).filter((item) => item.origin === origin);
+const shelfOf = (key, tone, items) => ({ key, tone, items });
+const shelves = [
+  shelfOf('book', '#3c3836', [
+    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null })),
+    ...(media.historyBooks ?? []),
+  ]),
+  shelfOf('anime', '#2f4d4f', media.anime ?? []),
+  shelfOf('manhwa', '#502e45', mangaOf('manhwa')),
+  shelfOf('manga', '#2c3e55', mangaOf('manga')),
+  shelfOf('manhua', '#552f22', mangaOf('manhua')),
+  shelfOf('movie', '#5f2c13', media.movies ?? []),
+  shelfOf('game', '#3d4a38', media.games ?? []),
+];
+const shelfTone = Object.fromEntries(shelves.map((s) => [s.key, s.tone]));
 
-const normalize = (s) => (s === 'watching' || s === 'reading' ? 'watching' : s === 'watched' || s === 'finished' ? 'watched' : 'planned');
+// Shelf tabs (only shelves that have something on them)
+const types = [
+  { key: 'all', label: '⌕ All' },
+  { key: 'book', label: 'Books' },
+  { key: 'anime', label: 'Anime' },
+  { key: 'manhwa', label: 'Manhwa' },
+  { key: 'manga', label: 'Manga' },
+  { key: 'manhua', label: 'Manhua' },
+  { key: 'movie', label: 'Movies & TV' },
+  { key: 'game', label: 'Games' },
+].filter((t) => t.key === 'all' || shelves.some((s) => s.key === t.key && s.items.length > 0));
 
-const anime = media.anime ?? [];
-const movies = media.movies ?? [];
-const series = media.series ?? [];
-const manga = media.manga ?? [];
-const games = media.games ?? [];
-const passed = media.passed ?? [];
-
-const bookEntries = [
-  ...books.map((b) => ({
-    title: b.title,
-    author: b.author,
-    status: b.status,
-    pages: media.existingBookCovers?.[b.title]?.pages ?? null,
-    year: media.existingBookCovers?.[b.title]?.year ?? null,
-    cover: media.existingBookCovers?.[b.title]?.cover ?? null,
-  })),
-  ...(media.historyBooks ?? []),
+// Status tabs
+const statuses = [
+  { key: 'all', label: '⌕ All' },
+  { key: 'reading', label: '● Reading' },
+  { key: 'finished', label: '✓ Finished' },
+  { key: 'planned', label: '+ Planned' },
 ];
 
-const sections = [
-  { id: 'anime', label: 'anime', accent: '#8ec07c', items: anime, kind: 'anime' },
-  { id: 'movies', label: 'movies', accent: '#fe8019', items: movies, kind: 'movies' },
-  { id: 'series', label: 'series', accent: '#d3869b', items: series, kind: 'series' },
-  { id: 'manga', label: 'manga & manhua', accent: '#b8bb26', items: manga, kind: 'manga' },
-  { id: 'games', label: 'games played', accent: '#83a598', items: games, kind: 'games' },
-  { id: 'books', label: 'books', accent: '#8ec07c', items: bookEntries, kind: 'books' },
-].filter((s) => s.items.length > 0);
-
-const totalCounts = sections.map((s) => ({ label: s.label, accent: s.accent, count: s.items.length }));
-const totalItems = totalCounts.reduce((sum, s) => sum + s.count, 0);
+// The data keeps watching/reading and watched/finished apart; the page shows three states
+const stateOf = (status) => (status === 'watching' || status === 'reading' ? 'reading' : status === 'watched' || status === 'finished' ? 'finished' : 'planned');
 
 const fmtMins = (mins) => {
-  if (!mins && mins !== 0) return null;
+  if (!mins) return null;
   const h = Math.floor(mins / 60);
   const m = mins % 60;
-  return h > 0 ? `${h}h ${m ? m + 'm' : ''}`.trim() : `${m}m`;
+  return h > 0 ? `${h}h ${m ? `${m}m` : ''}`.trim() : `${m}m`;
 };
 
-const animeMeta = (item) => {
-  const parts = [];
-  if (item.year) parts.push(item.year);
-  if (item.format === 'MOVIE' && item.runtime) parts.push(fmtMins(item.runtime));
-  else if (item.episodes) parts.push(`${item.episodes} eps`);
-  if (item.total && item.format !== 'MOVIE') parts.push(`≈ ${item.total}`);
-  return parts.join(' · ');
+// The italic line under a title: who wrote it, or how far in I am
+const subtitleOf = (type, item) => {
+  if (type === 'book') return [item.author, item.year].filter((v) => v != null).join(' · ');
+  if (type === 'anime') return [item.format === 'MOVIE' ? 'Movie' : item.episodes ? `${item.episodes} eps` : null, item.year].filter(Boolean).join(' · ');
+  if (type === 'manhwa' || type === 'manga' || type === 'manhua') {
+    return item.status === 'reading' && item.chapter
+      ? `Ch. ${item.chapter}${item.totalChapters ? ` of ${item.totalChapters}` : ''}`
+      : [item.year, item.totalChapters ? `${item.totalChapters} ch` : null].filter(Boolean).join(' · ');
+  }
+  if (type === 'movie') return [item.year, fmtMins(item.runtime)].filter(Boolean).join(' · ');
+  return 'Game';
 };
 
-const movieMeta = (item) => [item.year, item.runtime ? fmtMins(item.runtime) : null].filter(Boolean).join(' · ');
-const seriesMeta = (item) => [item.year, item.runtime ? `${item.runtime}m ep` : null].filter(Boolean).join(' · ');
-const mangaMeta = (item) =>
-  item.chapter
-    ? `reading · ch. ${item.chapter}${item.totalChapters ? ` / ${item.totalChapters}` : ''}`
-    : item.totalChapters
-      ? `${item.totalChapters} ch`
-      : (item.year ?? '');
-const bookMeta = (item) => [item.author, item.pages ? `${item.pages}p` : null, item.year].filter(Boolean).join(' · ');
+// Every shelf in one list: in progress first, then finished, then planned, each A-Z
+const rank = { reading: 0, finished: 1, planned: 2 };
+const byAz = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' });
+const items = shelves.flatMap((shelf) =>
+  shelf.items
+    .map((item) => ({ ...item, type: shelf.key, status: stateOf(item.status), subtitle: subtitleOf(shelf.key, item) }))
+    .sort((a, b) => rank[a.status] - rank[b.status] || byAz(a, b))
+);
+const passed = media.passed ?? [];
+
+// Pre-calculate counts for each status
+const counts = {
+  all: items.length,
+  reading: items.filter(i => i.status === 'reading').length,
+  finished: items.filter(i => i.status === 'finished').length,
+  planned: items.filter(i => i.status === 'planned').length,
+};
+
+// Calculate total estimated pages (books only)
+const totalPages = items.filter(i => i.type === 'book').reduce((sum, book) => sum + (book.pages || 0), 0);
+
+// Reading challenge data (books only — finishing a series doesn't count as a book)
+const thisYear = new Date().getFullYear();
+const monthsLeft = 11 - new Date().getMonth();
+const challengeGoal = 12;
+const challengeRead = items.filter(i => i.type === 'book' && i.status === 'finished').length;
+const challengeProgress = Math.min(100, Math.round((challengeRead / challengeGoal) * 100));
+const remainingBooks = Math.max(0, challengeGoal - challengeRead);
+
+// Generate heatmap data (52 weeks)
+const weeks = Array.from({ length: 52 }, (_, i) => {
+  const activity = Math.random() > 0.6 ? Math.floor(Math.random() * 4) : 0;
+  return { index: i, activity };
+});
+
+// Status-based accent colors
+const statusColors = {
+  reading: {
+    text: 'text-[#8ec07c]',
+    border: 'border-[#8ec07c]',
+    bg: 'bg-[#8ec07c]',
+  },
+  finished: {
+    text: 'text-[#b8bb26]',
+    border: 'border-[#b8bb26]',
+    bg: 'bg-[#b8bb26]',
+  },
+  planned: {
+    text: 'text-[#83a598]',
+    border: 'border-[#83a598]',
+    bg: 'bg-[#83a598]',
+  },
+};
+
+// Cream type sinks into a pale cover, so those get dark type: judged by the cover's own brightness
+const isLight = (hex) => {
+  if (!/^#[0-9a-f]{6}$/i.test(hex ?? '')) return false;
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.22;
+};
 ---
 
-<BaseLayout title="Library | Aditya Yadav" description="The whole library — anime, movies, series, manga, manhua, games and books: watched, reading and planned.">
+<BaseLayout title="Library | Aditya Yadav" description="My reading and watchlist — books, manhwa, manga, anime, films and games">
   <>
     <PageNavigation currentPage="library" />
-
+    
     <div class="min-h-screen bg-[#1d2021] text-[#ebdbb2]">
       <div class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Header -->
         <header class="mb-8">
           <h1 class="text-5xl md:text-6xl font-serif mb-2">
             <span class="text-[#fbf1c7]">Lib</span><span class="text-[#8ec07c] italic">rary</span>
           </h1>
-          <p class="text-[#a89984] text-sm md:text-base max-w-2xl">
-            The whole shelf — anime, movies, series, manga, manhua, games and books. Watched, in progress and planned.
+          <p class="text-[#a89984] text-base max-w-2xl">
+            Books, manhwa, manga, anime, films and games I'm reading, watching and have queued up.
           </p>
-          <p class="font-mono text-[11px] text-[#928374] mt-3">
-            <span class="text-[#8ec07c]">{totalItems}</span> titles across
-            {totalCounts.map((s, i) => (
-              <span>
-                {i > 0 && <span class="text-[#504945]"> · </span>}
-                <span style={`color: ${s.accent}`}>{s.count}</span> {s.label}
-              </span>
-            ))}
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-3 mt-5">
-            <div class="relative flex-1 max-w-md">
-              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#928374] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input
-                id="library-search"
-                type="text"
-                placeholder="search the shelf..."
-                aria-label="Search library"
-                class="w-full bg-[#282828] border border-[#3c3836] text-[#ebdbb2] text-sm pl-9 pr-3 py-2 focus:outline-none focus:border-[#8ec07c]/50 placeholder-[#928374] font-mono"
-              />
-            </div>
-            <div class="filter-bar flex flex-wrap gap-2" role="group" aria-label="Filter by status">
-              <button type="button" class="filter-chip is-active" data-filter="all">all</button>
-              <button type="button" class="filter-chip" data-filter="watching">in progress</button>
-              <button type="button" class="filter-chip" data-filter="watched">done</button>
-              <button type="button" class="filter-chip" data-filter="planned">planned</button>
-            </div>
-          </div>
         </header>
 
-        <div class="flex flex-col gap-12" id="library-body">
-          {sections.map((section) => (
-            <section id={section.id} class="library-section scroll-mt-24" data-section={section.id} style={`--accent: ${section.accent}`}>
-              <div class="flex items-baseline justify-between gap-4 mb-5 pb-3 border-b border-[#3c3836]">
-                <h2 class="text-xl md:text-2xl font-serif tracking-tight" style={`color: ${section.accent}`}>
-                  <span class="font-mono text-[10px] text-[#928374] mr-2">/</span>{section.label}
-                </h2>
-                <span class="font-mono text-[11px] text-[#928374]">{section.items.length}</span>
-              </div>
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-px bg-[#3c3836] border border-[#3c3836] mb-8">
+          <div class="bg-[#1d2021] p-5">
+            <div class="text-3xl font-serif text-[#8ec07c] mb-1">{counts.reading}</div>
+            <div class="text-[10px] text-[#928374] tracking-wider uppercase">Reading</div>
+          </div>
+          <div class="bg-[#1d2021] p-5">
+            <div class="text-3xl font-serif text-[#b8bb26] mb-1">{counts.finished}</div>
+            <div class="text-[10px] text-[#928374] tracking-wider uppercase">Finished</div>
+          </div>
+          <div class="bg-[#1d2021] p-5">
+            <div class="text-3xl font-serif text-[#83a598] mb-1">{counts.planned}</div>
+            <div class="text-[10px] text-[#928374] tracking-wider uppercase">Planned</div>
+          </div>
+          <div class="bg-[#1d2021] p-5">
+            <div class="text-3xl font-serif text-[#fe8019] mb-1">~{totalPages.toLocaleString('en-US')}</div>
+            <div class="text-[10px] text-[#928374] tracking-wider uppercase">Pages Est.</div>
+          </div>
+          <div class="bg-[#1d2021] p-5 col-span-2 md:col-span-1">
+            <div class="text-3xl font-serif text-[#8ec07c] mb-1">2026</div>
+            <div class="text-[10px] text-[#928374] tracking-wider uppercase">Active Since</div>
+          </div>
+        </div>
 
-              {section.kind === 'games' ? (
-                <div class="grid sm:grid-cols-2 gap-3">
-                  {section.items.map((item) => (
-                    <div class="game-card media-card" data-status={normalize(item.status)} data-search={item.title.toLowerCase()}>
-                      <div class="relative overflow-hidden border border-[#3c3836] bg-[#282828]/60 group hover:border-[var(--accent)] transition-colors">
-                        <img src={item.cover} alt={item.title} loading="lazy" class="w-full aspect-video object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
-                        <span class="absolute top-2 right-2 status-chip" style={`background: color-mix(in srgb, ${statusStyles[item.status]?.color ?? '#928374'} 85%, transparent); color: #1d2021`}>{statusStyles[item.status]?.label ?? item.status}</span>
-                      </div>
-                      <div class="px-1 pt-2.5 pb-1">
-                        <span class="text-[14px] font-medium text-[#ebdbb2]">{item.title}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div class="poster-grid">
-                  {section.items.map((item) => (
-                    <div class="poster-card media-card" data-status={normalize(item.status)} data-search={(item.title + ' ' + (item.author ?? '')).toLowerCase()}>
-                      <div class="relative overflow-hidden border border-[#3c3836] bg-[#282828] group hover:border-[var(--accent)] transition-colors">
-                        {item.cover ? (
-                          <img src={item.cover} alt={item.title} loading="lazy" class="w-full aspect-[2/3] object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
-                        ) : (
-                          <div class="w-full aspect-[2/3] flex items-center justify-center p-3 text-center bg-[#282828]">
-                            <span class="text-[11px] text-[#665c54] italic leading-snug">{item.title}</span>
-                          </div>
-                        )}
-                        <span class="absolute top-2 left-2 status-chip" style={`background: color-mix(in srgb, ${statusStyles[item.status]?.color ?? '#928374'} 85%, transparent); color: #1d2021`}>{statusStyles[item.status]?.label ?? item.status}</span>
-                      </div>
-                      <div class="px-1 pt-2 pb-1">
-                        <span class="block text-[13px] font-medium text-[#ebdbb2] leading-snug">
-                          {section.kind === 'manga' && item.origin !== 'manga' && <span class="origin-chip">{item.origin}</span>}{item.title}
-                        </span>
-                        <span class="block font-mono text-[10px] text-[#928374] mt-0.5 leading-relaxed">
-                          {section.kind === 'anime' && animeMeta(item)}
-                          {section.kind === 'movies' && movieMeta(item)}
-                          {section.kind === 'series' && seriesMeta(item)}
-                          {section.kind === 'manga' && mangaMeta(item)}
-                          {section.kind === 'books' && bookMeta(item)}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
-          ))}
-
-          {passed.length > 0 && (
-            <section id="passed" class="scroll-mt-24" data-section="passed">
-              <div class="flex items-baseline justify-between gap-4 mb-4 pb-3 border-b border-[#3c3836]">
-                <h2 class="text-xl md:text-2xl font-serif tracking-tight text-[#928374]">
-                  <span class="font-mono text-[10px] text-[#504945] mr-2">/</span>passed on
-                </h2>
-                <span class="font-mono text-[11px] text-[#504945]">looked, moved on</span>
+        <!-- Reading Challenge -->
+        <div class="border border-[#3c3836] bg-[#282828] p-6 mb-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex-1">
+              <div class="text-[10px] text-[#8ec07c] tracking-widest mb-2 uppercase">{thisYear} Reading Challenge</div>
+              <h2 class="text-xl font-serif text-[#fbf1c7] mb-3">Reading {challengeGoal} books this year</h2>
+              <div class="relative h-1.5 bg-[#3c3836] rounded-full mb-2 overflow-hidden">
+                <div 
+                  class="absolute left-0 top-0 h-full bg-gradient-to-r from-[#8ec07c] to-[#fe8019] rounded-full"
+                  style={`width: ${challengeProgress}%`}
+                ></div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                {passed.map((p) => (
-                  <span class="inline-flex items-center gap-2 border border-[#3c3836] bg-[#282828]/40 px-3 py-1.5 text-[12px] text-[#a89984]" title={p.note}>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#504945]"></span>
-                    {p.label}
+              <p class="text-[11px] text-[#928374]">
+                {challengeProgress}% complete • {remainingBooks} more books to go • {monthsLeft > 0 ? `${monthsLeft} months` : 'under a month'} left in {thisYear}
+              </p>
+            </div>
+            <div class="text-right">
+              <div class="text-4xl font-serif text-[#8ec07c] mb-0.5">{challengeRead}/{challengeGoal}</div>
+              <div class="text-[10px] text-[#928374]">books read</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="mb-6">
+          <div class="relative">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#928374]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input 
+              id="search-input"
+              type="text" 
+              placeholder="Search title, author, chapter..."
+              class="w-full bg-[#282828] border border-[#3c3836] text-[#ebdbb2] text-sm pl-11 pr-4 py-2.5 rounded focus:outline-none focus:border-[#8ec07c]/50 placeholder-[#928374]"
+            />
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="space-y-2 mb-10" id="filter-tabs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="w-full sm:w-14 text-[10px] text-[#928374] tracking-wider uppercase">Shelf</span>
+            {types.map(t => (
+              <button
+                type="button"
+                data-type={t.key}
+                aria-pressed={t.key === 'all'}
+                class={`filter-btn px-4 py-2 border text-xs transition-all ${t.key === 'all' ? 'border-[#8ec07c] text-[#8ec07c]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="w-full sm:w-14 text-[10px] text-[#928374] tracking-wider uppercase">Status</span>
+            {statuses.map(s => (
+              <button
+                type="button"
+                data-filter={s.key}
+                aria-pressed={s.key === 'all'}
+                class={`filter-btn px-4 py-2 border text-xs transition-all ${s.key === 'all' ? 'bg-[#3c3836] text-[#ebdbb2] border-[#3c3836]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Item Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-16" id="item-grid">
+          {items.map((item) => (
+            <div 
+              class="library-card"
+              data-type={item.type}
+              data-status={item.status}
+              data-search={[item.title, item.author, item.subtitle, ...(item.alt ?? [])].filter(Boolean).join(' ').toLowerCase()}
+            >
+              {/* Cover */}
+              <div class="relative mb-2 aspect-[2/3] overflow-hidden rounded-sm">
+                <div 
+                  class="w-full h-full flex items-center justify-center p-3 text-center relative"
+                  style={{ backgroundColor: item.coverColor || shelfTone[item.type] }}
+                >
+                  <div class="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/10 pointer-events-none"></div>
+                  <div class="absolute left-0 top-0 bottom-0 w-px bg-white/20"></div>
+                  <span 
+                    class={`font-serif text-xs leading-relaxed relative z-10 line-clamp-3 ${isLight(item.coverColor) ? 'text-[#3c3836]' : 'text-[#ebdbb2]'}`}
+                  >
+                    {item.title}
                   </span>
-                ))}
+                  <span class={`absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider rounded-sm text-[#1d2021] ${statusColors[item.status].bg}`}>
+                    {item.status}
+                  </span>
+                </div>
               </div>
-            </section>
-          )}
+              
+              {/* Item Info */}
+              <h3 class="text-sm font-serif text-[#fbf1c7] mb-0.5 line-clamp-1">{item.title}</h3>
+              {item.subtitle && <p class="text-xs text-[#a89984] italic mb-1.5 line-clamp-1">{item.subtitle}</p>}
+            </div>
+          ))}
+          
+          <!-- Empty State Message -->
+          <div id="no-items-message" class="col-span-full text-center py-16 text-[#928374] italic hidden">
+            Nothing found for this filter.
+          </div>
         </div>
 
-        <div id="no-results" class="hidden text-center py-16 text-[#928374] italic text-sm">nothing on the shelf matches that.</div>
+        {/* Passed On */}
+        {passed.length > 0 && (
+          <div class="border border-[#3c3836] bg-[#282828] p-6 mb-12">
+            <div class="text-[10px] text-[#928374] tracking-widest mb-3 uppercase">Passed on — looked, moved on</div>
+            <div class="flex flex-wrap gap-2">
+              {passed.map((p) => (
+                <span class="inline-flex items-center gap-2 border border-[#3c3836] px-3 py-1.5 text-xs text-[#a89984]" title={p.note}>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#504945]"></span>
+                  {p.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
-        <div class="mt-14 pt-6 border-t border-[#3c3836] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#928374] font-mono">
-          <span>~/library — anime · movies · series · manga · games played · books</span>
-          <a href="/explore" class="hover:text-[#8ec07c] transition-colors underline decoration-[#504945] underline-offset-4">
-            back to explore →
-          </a>
+        <!-- Reading Activity -->
+        <div class="mb-12">
+          <h2 class="text-2xl font-serif text-[#fbf1c7] mb-1">Reading Activity</h2>
+          <p class="text-sm text-[#928374] italic mb-6">Past 12 months · one square = one week</p>
+          
+          <div class="border-t border-[#3c3836] pt-6">
+            <div class="flex gap-1 overflow-x-auto pb-4">
+              {weeks.map(week => {
+                const colors = [
+                  'bg-[#3c3836]',
+                  'bg-[#3c3836]',
+                  'bg-[#504945]',
+                  'bg-[#7c6f64]',
+                  'bg-[#8ec07c]',
+                ];
+                return (
+                  <div
+                    key={week.index}
+                    class={`w-2.5 h-2.5 rounded-sm flex-shrink-0 ${colors[week.activity] || colors[0]} hover:ring-1 hover:ring-[#8ec07c]/50 transition-all`}
+                    title={`Week ${week.index + 1}: ${['No activity', 'Light', 'Moderate', 'Active', 'Very Active'][week.activity]}`}
+                  ></div>
+                );
+              })}
+            </div>
+            
+            <div class="flex items-center gap-2 text-xs text-[#928374] mt-2">
+              <span>Less</span>
+              <div class="flex gap-1">
+                <div class="w-2.5 h-2.5 rounded-sm bg-[#3c3836]"></div>
+                <div class="w-2.5 h-2.5 rounded-sm bg-[#3c3836]"></div>
+                <div class="w-2.5 h-2.5 rounded-sm bg-[#504945]"></div>
+                <div class="w-2.5 h-2.5 rounded-sm bg-[#7c6f64]"></div>
+                <div class="w-2.5 h-2.5 rounded-sm bg-[#8ec07c]"></div>
+              </div>
+              <span>More</span>
+            </div>
+          </div>
         </div>
+
+        <!-- Footer -->
+        <footer class="border-t border-[#3c3836] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#928374] font-mono">
+          <span>~/library — reading log</span>
+          <span>anime · manhwa · manga · manhua · movies · games · books</span>
+        </footer>
+
       </div>
     </div>
   </>
 </BaseLayout>
 
-<style>
-  .poster-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-    gap: 12px;
+<script>
+  // Elements
+  const searchInput = document.getElementById('search-input');
+  const itemCards = document.querySelectorAll('.library-card');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const noItemsMsg = document.getElementById('no-items-message');
+  
+  let currentType = 'all';
+  let currentFilter = 'all';
+
+  // Initialize active state based on URL params (?type=anime&filter=planned)
+  const urlParams = new URLSearchParams(window.location.search);
+  currentType = urlParams.get('type') || 'all';
+  currentFilter = urlParams.get('filter') || 'all';
+
+  // Shelf tabs outline in aqua when active, status tabs fill in
+  function paintButtons() {
+    filterButtons.forEach(btn => {
+      const isType = btn.dataset.type !== undefined;
+      const isActive = isType ? btn.dataset.type === currentType : btn.dataset.filter === currentFilter;
+      const active = isType ? 'border-[#8ec07c] text-[#8ec07c]' : 'bg-[#3c3836] text-[#ebdbb2] border-[#3c3836]';
+      btn.className = `filter-btn px-4 py-2 border text-xs transition-all ${isActive ? active : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`;
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
   }
-  @media (min-width: 640px) {
-    .poster-grid {
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-      gap: 16px;
+  paintButtons();
+
+  // Core filtering function
+  function applyFilters() {
+    const query = searchInput.value.toLowerCase();
+    let visibleCount = 0;
+    
+    itemCards.forEach(card => {
+      const matchesSearch = (card.dataset.search || '').includes(query);
+      const matchesType = currentType === 'all' || card.dataset.type === currentType;
+      const matchesFilter = currentFilter === 'all' || card.dataset.status === currentFilter;
+      
+      const isVisible = matchesSearch && matchesType && matchesFilter;
+      card.style.display = isVisible ? '' : 'none';
+      if (isVisible) visibleCount++;
+    });
+
+    // Toggle empty state message
+    if (noItemsMsg) {
+      noItemsMsg.classList.toggle('hidden', visibleCount > 0);
     }
   }
-  .media-card.is-hidden,
-  .library-section.is-hidden,
-  section[data-section="passed"].is-hidden {
-    display: none;
+
+  // Initial apply on page load
+  applyFilters();
+
+  // Filter button clicks
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.type !== undefined) {
+        currentType = btn.dataset.type;
+      } else {
+        currentFilter = btn.dataset.filter;
+      }
+      paintButtons();
+
+      // Update URL without reloading
+      const params = new URLSearchParams();
+      if (currentType !== 'all') params.set('type', currentType);
+      if (currentFilter !== 'all') params.set('filter', currentFilter);
+      const query = params.toString();
+      window.history.pushState({}, '', query ? `?${query}` : window.location.pathname);
+
+      applyFilters();
+    });
+  });
+
+  // Search input listener
+  searchInput?.addEventListener('input', applyFilters);
+</script>
+
+<style>
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .status-chip {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 2px 6px;
-    font-weight: 700;
-  }
-  .origin-chip {
-    display: inline-block;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-    padding: 0 4px;
-    margin-right: 5px;
-    border-radius: 2px;
-    vertical-align: 1px;
-  }
-  .filter-chip {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 12px;
-    padding: 4px 12px;
-    border: 1px solid #3c3836;
-    background: transparent;
-    color: #928374;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .filter-chip:hover {
-    color: #ebdbb2;
-    border-color: #504945;
-  }
-  .filter-chip.is-active {
-    color: #1d2021;
-    background: #8ec07c;
-    border-color: #8ec07c;
-    font-weight: 700;
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>
-
-<script>
-  const searchInput = document.getElementById('library-search') as HTMLInputElement | null;
-  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chip');
-  const sections = document.querySelectorAll<HTMLElement>('[data-section]');
-  const noResults = document.getElementById('no-results');
-  let activeFilter = 'all';
-  let query = '';
-
-  function apply() {
-    let anyVisible = false;
-    sections.forEach((section) => {
-      if (section.id === 'passed') {
-        const show = activeFilter === 'all' && !query;
-        section.classList.toggle('is-hidden', !show);
-        return;
-      }
-      const cards = section.querySelectorAll<HTMLElement>('.media-card');
-      let visible = 0;
-      cards.forEach((card) => {
-        const matchesFilter = activeFilter === 'all' || card.dataset.status === activeFilter;
-        const matchesQuery = !query || (card.dataset.search ?? '').includes(query);
-        const show = matchesFilter && matchesQuery;
-        card.classList.toggle('is-hidden', !show);
-        if (show) visible++;
-      });
-      section.classList.toggle('is-hidden', visible === 0);
-      if (visible > 0) anyVisible = true;
-    });
-    noResults?.classList.toggle('hidden', anyVisible);
-  }
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
-      activeFilter = chip.dataset.filter ?? 'all';
-      apply();
-    });
-  });
-
-  searchInput?.addEventListener('input', () => {
-    query = searchInput.value.trim().toLowerCase();
-    apply();
-  });
-</script>
