@@ -10,7 +10,10 @@ export const media = {
       "total": "4h 48m",
       "format": "TV",
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184951-s8Lg2muPBhdX.jpg",
-      "url": "https://anilist.co/anime/184951"
+      "url": "https://anilist.co/anime/184951",
+      "alt": [
+        "You and I Are Polar Opposites Season 2"
+      ]
     },
     {
       "title": "Love Unseen Beneath the Clear Night Sky",
@@ -24,37 +27,15 @@ export const media = {
       "url": "https://anilist.co/anime/202269"
     },
     {
-      "title": "I Have a Crush at Work",
-      "status": "watched",
-      "year": 2025,
-      "episodes": 12,
-      "runtime": 24,
-      "total": "4h 48m",
-      "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179696-1MAqXYVXT7IT.jpg",
-      "url": "https://anilist.co/anime/179696"
-    },
-    {
-      "title": "Chitose Is in the Ramune Bottle",
+      "title": "Blue Box",
       "status": "watching",
-      "year": 2025,
-      "episodes": 13,
+      "year": 2024,
+      "episodes": 25,
       "runtime": 24,
-      "total": "5h 12m",
-      "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180082-IZAlf06G2VVm.png",
-      "url": "https://anilist.co/anime/180082"
-    },
-    {
-      "title": "The Fragrant Flower Blooms With Dignity",
-      "status": "watched",
-      "year": 2025,
-      "episodes": 13,
-      "runtime": 24,
-      "total": "5h 12m",
-      "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181444-Ut9DDUZdfHwg.jpg",
-      "url": "https://anilist.co/anime/181444"
+      "total": "10h",
+      "format": "ONA",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170942-KKcLfQzV57nG.jpg",
+      "url": "https://anilist.co/anime/170942"
     },
     {
       "title": "Grave of the Fireflies",
@@ -79,17 +60,6 @@ export const media = {
       "url": "https://anilist.co/anime/116589"
     },
     {
-      "title": "Hell’s Paradise",
-      "status": "watching",
-      "year": 2023,
-      "episodes": 13,
-      "runtime": 24,
-      "total": "5h 12m",
-      "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128893-Gc2t8b8M0mVu.jpg",
-      "url": "https://anilist.co/anime/128893"
-    },
-    {
       "title": "Summer Ghost",
       "status": "watched",
       "year": 2021,
@@ -101,8 +71,74 @@ export const media = {
       "url": "https://anilist.co/anime/130050"
     },
     {
-      "title": "More than a Married Couple, but Not Lovers.",
+      "title": "Makeine: Too Many Losing Heroines!",
       "status": "watched",
+      "year": 2024,
+      "episodes": 12,
+      "runtime": 24,
+      "total": "4h 48m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171457-nmMIk0gNiWsm.jpg",
+      "url": "https://anilist.co/anime/171457"
+    },
+    {
+      "title": "The Tunnel to Summer, the Exit of Goodbyes",
+      "status": "watched",
+      "year": 2022,
+      "episodes": 1,
+      "runtime": 83,
+      "total": "1h 23m",
+      "format": "MOVIE",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx142769-kNyyqpwC9gGV.jpg",
+      "url": "https://anilist.co/anime/142769"
+    },
+    {
+      "title": "I Have a Crush at Work",
+      "status": "planned",
+      "year": 2025,
+      "episodes": 12,
+      "runtime": 24,
+      "total": "4h 48m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179696-1MAqXYVXT7IT.jpg",
+      "url": "https://anilist.co/anime/179696"
+    },
+    {
+      "title": "Chitose Is in the Ramune Bottle",
+      "status": "planned",
+      "year": 2025,
+      "episodes": 13,
+      "runtime": 24,
+      "total": "5h 12m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180082-IZAlf06G2VVm.png",
+      "url": "https://anilist.co/anime/180082"
+    },
+    {
+      "title": "The Fragrant Flower Blooms With Dignity",
+      "status": "planned",
+      "year": 2025,
+      "episodes": 13,
+      "runtime": 24,
+      "total": "5h 12m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181444-Ut9DDUZdfHwg.jpg",
+      "url": "https://anilist.co/anime/181444"
+    },
+    {
+      "title": "Hell’s Paradise",
+      "status": "planned",
+      "year": 2023,
+      "episodes": 13,
+      "runtime": 24,
+      "total": "5h 12m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128893-Gc2t8b8M0mVu.jpg",
+      "url": "https://anilist.co/anime/128893"
+    },
+    {
+      "title": "More than a Married Couple, but Not Lovers.",
+      "status": "planned",
       "year": 2022,
       "episodes": 12,
       "runtime": 24,
@@ -113,7 +149,7 @@ export const media = {
     },
     {
       "title": "The Quintessential Quintuplets",
-      "status": "watched",
+      "status": "planned",
       "year": 2019,
       "episodes": 12,
       "runtime": 24,
@@ -124,7 +160,7 @@ export const media = {
     },
     {
       "title": "A Couple of Cuckoos",
-      "status": "watched",
+      "status": "planned",
       "year": 2022,
       "episodes": 24,
       "runtime": 23,
@@ -135,7 +171,7 @@ export const media = {
     },
     {
       "title": "Aharen-san wa Hakarenai",
-      "status": "watched",
+      "status": "planned",
       "year": 2022,
       "episodes": 12,
       "runtime": 24,
@@ -146,7 +182,7 @@ export const media = {
     },
     {
       "title": "My Love Story with Yamada-kun at Lv999",
-      "status": "watched",
+      "status": "planned",
       "year": 2023,
       "episodes": 13,
       "runtime": 24,
@@ -178,30 +214,8 @@ export const media = {
       "url": "https://anilist.co/anime/20657"
     },
     {
-      "title": "Blue Box",
-      "status": "watching",
-      "year": 2024,
-      "episodes": 25,
-      "runtime": 24,
-      "total": "10h",
-      "format": "ONA",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170942-KKcLfQzV57nG.jpg",
-      "url": "https://anilist.co/anime/170942"
-    },
-    {
-      "title": "Makeine: Too Many Losing Heroines!",
-      "status": "watched",
-      "year": 2024,
-      "episodes": 12,
-      "runtime": 24,
-      "total": "4h 48m",
-      "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171457-nmMIk0gNiWsm.jpg",
-      "url": "https://anilist.co/anime/171457"
-    },
-    {
       "title": "Anohana: The Flower We Saw That Day",
-      "status": "watched",
+      "status": "planned",
       "year": 2011,
       "episodes": 11,
       "runtime": 22,
@@ -223,7 +237,7 @@ export const media = {
     },
     {
       "title": "Horimiya",
-      "status": "watched",
+      "status": "planned",
       "year": 2021,
       "episodes": 13,
       "runtime": 24,
@@ -234,7 +248,7 @@ export const media = {
     },
     {
       "title": "The Ramparts of Ice",
-      "status": "watching",
+      "status": "planned",
       "year": 2026,
       "episodes": 14,
       "runtime": 24,
@@ -242,17 +256,6 @@ export const media = {
       "format": "TV",
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186497-uwPrNPphXvjP.jpg",
       "url": "https://anilist.co/anime/186497"
-    },
-    {
-      "title": "The Tunnel to Summer, the Exit of Goodbyes",
-      "status": "watched",
-      "year": 2022,
-      "episodes": 1,
-      "runtime": 83,
-      "total": "1h 23m",
-      "format": "MOVIE",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx142769-kNyyqpwC9gGV.jpg",
-      "url": "https://anilist.co/anime/142769"
     },
     {
       "title": "My First Girlfriend is a Gal",
@@ -264,9 +267,77 @@ export const media = {
       "format": "TV",
       "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97863-79AXrUZ7VQa5.jpg",
       "url": "https://anilist.co/anime/97863"
+    },
+    {
+      "title": "The Exiled Heavy Knight Knows How to Game the System",
+      "status": "planned",
+      "year": 2026,
+      "episodes": 26,
+      "runtime": 24,
+      "total": "10h 24m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180136-gtMTCRlOD4OE.jpg",
+      "url": "https://anilist.co/anime/180136"
+    },
+    {
+      "title": "Mushoku Tensei: Jobless Reincarnation Season 2",
+      "status": "planned",
+      "year": 2023,
+      "episodes": 13,
+      "runtime": 24,
+      "total": "5h 12m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx146065-IjirxRK26O03.png",
+      "url": "https://anilist.co/anime/146065"
+    },
+    {
+      "title": "Josee, the Tiger and the Fish",
+      "status": "planned",
+      "year": 2020,
+      "episodes": 1,
+      "runtime": 98,
+      "total": "1h 38m",
+      "format": "MOVIE",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113596-LKA0bYJGjLnB.jpg",
+      "url": "https://anilist.co/anime/113596"
+    },
+    {
+      "title": "Maoyu: Archenemy & Hero",
+      "alt": [
+        "Maoyu"
+      ],
+      "status": "planned",
+      "year": 2013,
+      "episodes": 12,
+      "runtime": 23,
+      "total": "4h 36m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14833-6M3yEmu4SJkH.png",
+      "url": "https://anilist.co/anime/14833"
+    },
+    {
+      "title": "Seirei Gensouki: Spirit Chronicles Season 2",
+      "status": "planned",
+      "year": 2024,
+      "episodes": 12,
+      "runtime": 24,
+      "total": "4h 48m",
+      "format": "TV",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141182-xNtdR0PenhRR.jpg",
+      "url": "https://anilist.co/anime/141182"
     }
   ],
   "manga": [
+    {
+      "title": "Blue Lock",
+      "status": "reading",
+      "chapter": 347,
+      "totalChapters": null,
+      "origin": "manga",
+      "year": null,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx106130-yPNeuSu75ey1.jpg",
+      "url": "https://anilist.co/manga/106130"
+    },
     {
       "title": "The Lazy Lord Masters the Sword",
       "status": "reading",
@@ -288,6 +359,16 @@ export const media = {
       "url": "https://anilist.co/manga/113328"
     },
     {
+      "title": "SSS-Class Revival Hunter",
+      "status": "reading",
+      "chapter": 116,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": 2020,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg",
+      "url": "https://anilist.co/manga/128067"
+    },
+    {
       "title": "The Regressed Mercenary Has a Plan",
       "status": "reading",
       "chapter": 107,
@@ -295,7 +376,10 @@ export const media = {
       "origin": "manhwa",
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx182066-kqOV7WW1DAH4.jpg",
-      "url": "https://anilist.co/manga/182066"
+      "url": "https://anilist.co/manga/182066",
+      "alt": [
+        "The Regressed Mercenary's Machinations"
+      ]
     },
     {
       "title": "Bad Born Blood",
@@ -325,7 +409,10 @@ export const media = {
       "origin": "manga",
       "year": null,
       "cover": null,
-      "url": null
+      "url": null,
+      "alt": [
+        "Primal Hunter"
+      ]
     },
     {
       "title": "War of the Adults",
@@ -358,6 +445,16 @@ export const media = {
       "url": "https://anilist.co/manga/199496"
     },
     {
+      "title": "Red Blue",
+      "status": "reading",
+      "chapter": 26,
+      "totalChapters": null,
+      "origin": "manga",
+      "year": 2022,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx144939-znZFKewRGtqE.jpg",
+      "url": "https://anilist.co/manga/144939"
+    },
+    {
       "title": "Living Together with the Queen from My High School Days",
       "status": "reading",
       "chapter": 25,
@@ -378,6 +475,16 @@ export const media = {
       "url": "https://anilist.co/manga/87490"
     },
     {
+      "title": "The Extra’s Academy Survival Guide",
+      "status": "reading",
+      "chapter": 22,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": 2023,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172619-LSoXY45QAas4.jpg",
+      "url": "https://anilist.co/manga/172619"
+    },
+    {
       "title": "Contract Admission",
       "status": "reading",
       "chapter": 19,
@@ -388,6 +495,16 @@ export const media = {
       "url": null
     },
     {
+      "title": "The Climber",
+      "status": "reading",
+      "chapter": 15,
+      "totalChapters": 170,
+      "origin": "manga",
+      "year": 2007,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx37375-wkgev4kXhamw.png",
+      "url": "https://anilist.co/manga/37375"
+    },
+    {
       "title": "Eggnoid",
       "status": "reading",
       "chapter": 7,
@@ -396,6 +513,16 @@ export const media = {
       "year": null,
       "cover": null,
       "url": null
+    },
+    {
+      "title": "The Stellar Swordmaster",
+      "status": "reading",
+      "chapter": 7,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": 2023,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx170400-yMIuOIboWuoO.jpg",
+      "url": "https://anilist.co/manga/170400"
     },
     {
       "title": "Her Summon",
@@ -448,6 +575,16 @@ export const media = {
       "url": "https://anilist.co/manga/159441"
     },
     {
+      "title": "Ending Maker",
+      "status": "reading",
+      "chapter": 3,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": null,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx150170-90fcXGkCcfZ1.png",
+      "url": "https://anilist.co/manga/150170"
+    },
+    {
       "title": "You Become Dumb if You Like Someone",
       "status": "reading",
       "chapter": 2,
@@ -476,6 +613,16 @@ export const media = {
       "year": null,
       "cover": null,
       "url": null
+    },
+    {
+      "title": "Reality Quest",
+      "status": "reading",
+      "chapter": 2,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": 2021,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx141705-2OMBDYY5Tguc.jpg",
+      "url": "https://anilist.co/manga/141705"
     },
     {
       "title": "Tyrant of the Tower Defense Game",
@@ -605,7 +752,10 @@ export const media = {
       "origin": "manhwa",
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx205969-t2gVGvghoJvi.jpg",
-      "url": "https://anilist.co/manga/205969"
+      "url": "https://anilist.co/manga/205969",
+      "alt": [
+        "Daytime in the Bunker"
+      ]
     },
     {
       "title": "Study Group",
@@ -675,7 +825,10 @@ export const media = {
       "origin": "manhwa",
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx154782-f3XRZqf5nnd3.png",
-      "url": "https://anilist.co/manga/154782"
+      "url": "https://anilist.co/manga/154782",
+      "alt": [
+        "Helmut (Kim Nan Sae)"
+      ]
     },
     {
       "title": "Cheolbo: Villain",
@@ -705,7 +858,10 @@ export const media = {
       "origin": "manga",
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx118647-puV0V8OTl6VA.png",
-      "url": "https://anilist.co/manga/118647"
+      "url": "https://anilist.co/manga/118647",
+      "alt": [
+        "Kuchi ga Saketemo Kimi ni wa"
+      ]
     },
     {
       "title": "Mosquito Wars",
@@ -795,7 +951,10 @@ export const media = {
       "origin": "manhwa",
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx100954-xY0Vw2sRRo8t.png",
-      "url": "https://anilist.co/manga/100954"
+      "url": "https://anilist.co/manga/100954",
+      "alt": [
+        "Sweet Home (KIM Carnby)"
+      ]
     },
     {
       "title": "Latna Saga: Survival of a Sword King",
@@ -885,17 +1044,10 @@ export const media = {
       "origin": "manga",
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx85611-Asb0BNP23NsJ.png",
-      "url": "https://anilist.co/manga/85611"
-    },
-    {
-      "title": "Ending Maker",
-      "status": "planned",
-      "chapter": 1,
-      "totalChapters": null,
-      "origin": "manhwa",
-      "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx150170-90fcXGkCcfZ1.png",
-      "url": "https://anilist.co/manga/150170"
+      "url": "https://anilist.co/manga/85611",
+      "alt": [
+        "Toukyou Ghoul:re"
+      ]
     },
     {
       "title": "The Villain",
@@ -1018,16 +1170,6 @@ export const media = {
       "url": "https://anilist.co/manga/128882"
     },
     {
-      "title": "Blue Lock",
-      "status": "planned",
-      "chapter": 1,
-      "totalChapters": null,
-      "origin": "manga",
-      "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx106130-yPNeuSu75ey1.jpg",
-      "url": "https://anilist.co/manga/106130"
-    },
-    {
       "title": "Juvenile Prison",
       "status": "planned",
       "chapter": 1,
@@ -1136,6 +1278,65 @@ export const media = {
       "year": null,
       "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx217014-z5Q9Nwztr0zf.jpg",
       "url": "https://anilist.co/manga/217014"
+    },
+    {
+      "title": "Bastard",
+      "alt": [
+        "Hurejasik"
+      ],
+      "status": "planned",
+      "chapter": 1,
+      "totalChapters": 94,
+      "origin": "manhwa",
+      "year": 2014,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b86964-vTdn1Esqw3va.jpg",
+      "url": "https://anilist.co/manga/86964"
+    },
+    {
+      "title": "Return of the Blossoming Blade",
+      "status": "planned",
+      "chapter": 1,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": 2021,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx132144-i5B4VnG9sRgh.png",
+      "url": "https://anilist.co/manga/132144"
+    },
+    {
+      "title": "Wild West Murim",
+      "alt": [
+        "Martial Wild West"
+      ],
+      "status": "planned",
+      "chapter": 1,
+      "totalChapters": null,
+      "origin": "manhwa",
+      "year": 2022,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx155877-PUc5p4lKSZsS.png",
+      "url": "https://anilist.co/manga/155877"
+    },
+    {
+      "title": "Kill the Hero",
+      "status": "planned",
+      "chapter": 1,
+      "totalChapters": 153,
+      "origin": "manhwa",
+      "year": 2020,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx117536-tnTMgXV1V5KB.jpg",
+      "url": "https://anilist.co/manga/117536"
+    },
+    {
+      "title": "Jugeun Mabeopsaui Dosi",
+      "alt": [
+        "City of Dead Sorcerers"
+      ],
+      "status": "planned",
+      "chapter": 1,
+      "totalChapters": 238,
+      "origin": "manhwa",
+      "year": 2011,
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx85174-F2poera1nidn.jpg",
+      "url": "https://anilist.co/manga/85174"
     }
   ],
   "movies": [
@@ -1189,18 +1390,18 @@ export const media = {
       "cover": "https://images.metahub.space/poster/small/tt1483013/img"
     },
     {
-      "title": "Solaris",
-      "status": "planned",
-      "year": 2002,
-      "runtime": 167,
-      "cover": "https://images.metahub.space/poster/small/tt0069293/img"
-    },
-    {
       "title": "Guardians of the Galaxy",
       "status": "watched",
       "year": 2014,
       "runtime": 121,
       "cover": "https://images.metahub.space/poster/small/tt2015381/img"
+    },
+    {
+      "title": "Solaris",
+      "status": "planned",
+      "year": 2002,
+      "runtime": 167,
+      "cover": "https://images.metahub.space/poster/small/tt0069293/img"
     },
     {
       "title": "Clayface",
@@ -1229,6 +1430,20 @@ export const media = {
       "year": 1988,
       "runtime": 95,
       "cover": "https://images.metahub.space/poster/small/tt0094761/img"
+    },
+    {
+      "title": "Big World",
+      "status": "planned",
+      "year": 2024,
+      "runtime": 131,
+      "cover": "https://images.metahub.space/poster/small/tt30476518/img"
+    },
+    {
+      "title": "The Imposter",
+      "status": "planned",
+      "year": 2012,
+      "runtime": 99,
+      "cover": "https://images.metahub.space/poster/small/tt1966604/img"
     }
   ],
   "series": [],
@@ -1398,6 +1613,22 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 1996,
+      "cover": null
+    },
+    {
+      "title": "Dictionary of Critical Thinking",
+      "author": null,
+      "status": "want",
+      "pages": null,
+      "year": null,
+      "cover": null
+    },
+    {
+      "title": "The Sociology Project 2.0",
+      "author": null,
+      "status": "want",
+      "pages": null,
+      "year": null,
       "cover": null
     }
   ],
