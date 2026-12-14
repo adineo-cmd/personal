@@ -9,7 +9,7 @@ const mangaOf = (origin) => (media.manga ?? []).filter((item) => item.origin ===
 const shelfOf = (key, tone, items) => ({ key, tone, items });
 const shelves = [
   shelfOf('book', '#3c3836', [
-    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null, cover: media.existingBookCovers?.[b.title]?.cover ?? null })),
+    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null, cover: media.existingBookCovers?.[b.title]?.cover ?? null, genres: media.existingBookCovers?.[b.title]?.genres ?? [] })),
     ...(media.historyBooks ?? []),
   ]),
   shelfOf('anime', '#2f4d4f', media.anime ?? []),
@@ -17,29 +17,47 @@ const shelves = [
   shelfOf('manga', '#2c3e55', mangaOf('manga')),
   shelfOf('manhua', '#552f22', mangaOf('manhua')),
   shelfOf('movie', '#5f2c13', media.movies ?? []),
+  shelfOf('series', '#3d4a5a', media.series ?? []),
+  shelfOf('documentary', '#2e4a3a', media.documentaries ?? []),
   shelfOf('game', '#3d4a38', media.games ?? []),
 ];
 const shelfTone = Object.fromEntries(shelves.map((s) => [s.key, s.tone]));
 
-// Shelf tabs (only shelves that have something on them)
+// Shelf tabs (only shelves that have something on them; no "All" — a shelf is always picked)
 const types = [
-  { key: 'all', label: '⌕ All' },
   { key: 'book', label: 'Books' },
   { key: 'anime', label: 'Anime' },
   { key: 'manhwa', label: 'Manhwa' },
   { key: 'manga', label: 'Manga' },
   { key: 'manhua', label: 'Manhua' },
-  { key: 'movie', label: 'Movies & TV' },
+  { key: 'movie', label: 'Movies' },
+  { key: 'series', label: 'Webseries' },
+  { key: 'documentary', label: 'Documentaries' },
   { key: 'game', label: 'Games' },
-].filter((t) => t.key === 'all' || shelves.some((s) => s.key === t.key && s.items.length > 0));
+].filter((t) => shelves.some((s) => s.key === t.key && s.items.length > 0));
 
-// Status tabs
-const statuses = [
-  { key: 'all', label: '⌕ All' },
-  { key: 'reading', label: '● Reading' },
-  { key: 'finished', label: '✓ Finished' },
-  { key: 'planned', label: '+ Planned' },
-];
+// Status words differ by shelf: books/comics are read, video is watched, games are played.
+// The data stays canonical (reading / finished / planned); only the labels change.
+const STATUS_DOTS = { reading: '●', finished: '✓', planned: '+' };
+const STATUS_LABELS = {
+  book: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
+  anime: { reading: 'Watching', finished: 'Watched', planned: 'Planned' },
+  manhwa: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
+  manga: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
+  manhua: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
+  movie: { reading: 'Watching', finished: 'Watched', planned: 'Planned' },
+  series: { reading: 'Watching', finished: 'Watched', planned: 'Planned' },
+  documentary: { reading: 'Watching', finished: 'Watched', planned: 'Planned' },
+  game: { reading: 'Playing', finished: 'Finished', planned: 'Planned' },
+};
+const statusLabelOf = (type, status) => STATUS_LABELS[type]?.[status] ?? status;
+
+// Genres offered per shelf (most common first), for the genre dropdown
+const genresByShelf = Object.fromEntries(shelves.map((shelf) => {
+  const counts = new Map();
+  for (const item of shelf.items) for (const g of item.genres ?? []) counts.set(g, (counts.get(g) ?? 0) + 1);
+  return [shelf.key, [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([g]) => g)];
+}));
 
 // The data keeps watching/reading and watched/finished apart; the page shows three states
 const stateOf = (status) => (status === 'watching' || status === 'reading' ? 'reading' : status === 'watched' || status === 'finished' ? 'finished' : 'planned');
@@ -61,16 +79,24 @@ const subtitleOf = (type, item) => {
       : [item.year, item.totalChapters ? `${item.totalChapters} ch` : null].filter(Boolean).join(' · ');
   }
   if (type === 'movie') return [item.year, fmtMins(item.runtime)].filter(Boolean).join(' · ');
-  return 'Game';
+  if (type === 'series') return [item.year].filter(Boolean).join(' · ');
+  if (type === 'documentary') return [item.year, item.runtime >= 70 ? fmtMins(item.runtime) : null].filter(Boolean).join(' · ');
+  if (type === 'game') return [item.year, item.genres?.[0]].filter(Boolean).join(' · ') || 'Game';
+  return '';
 };
 
-// Every shelf in one list: in progress first, then finished, then planned, each A-Z
+// Every shelf in one list: in progress first, then finished, then planned.
+// Within a status, my own entries come first (A-Z), then the Top-100 list in its ranked order.
 const rank = { reading: 0, finished: 1, planned: 2 };
 const byAz = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' });
 const items = shelves.flatMap((shelf) =>
   shelf.items
     .map((item) => ({ ...item, type: shelf.key, status: stateOf(item.status), subtitle: subtitleOf(shelf.key, item) }))
-    .sort((a, b) => rank[a.status] - rank[b.status] || byAz(a, b))
+    .sort((a, b) =>
+      rank[a.status] - rank[b.status] ||
+      (a.top ? 1 : 0) - (b.top ? 1 : 0) ||
+      (a.top ?? 0) - (b.top ?? 0) ||
+      byAz(a, b))
 );
 const passed = media.passed ?? [];
 
@@ -131,7 +157,7 @@ const isLight = (hex) => {
 const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace('/cover/large/', '/cover/medium/')} 230w, ${cover} 460w` : null);
 ---
 
-<BaseLayout title="Library | Aditya Yadav" description="My reading and watchlist — books, manhwa, manga, anime, films and games">
+<BaseLayout title="Library | Aditya Yadav" description="My reading and watchlist — books, manhwa, manga, manhua, anime, films, webseries, documentaries and games">
   <>
     <PageNavigation currentPage="library" />
     
@@ -144,7 +170,7 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
             <span class="text-[#fbf1c7]">Lib</span><span class="text-[#8ec07c] italic">rary</span>
           </h1>
           <p class="text-[#a89984] text-base max-w-2xl">
-            Books, manhwa, manga, anime, films and games I'm reading, watching and have queued up.
+            Books, manhwa, manga, manhua, anime, films, webseries, documentaries and games I'm reading, watching and have queued up.
           </p>
         </header>
 
@@ -152,7 +178,7 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
         <div class="grid grid-cols-2 md:grid-cols-5 gap-px bg-[#3c3836] border border-[#3c3836] mb-8">
           <div class="bg-[#1d2021] p-5">
             <div class="text-3xl font-serif text-[#8ec07c] mb-1">{counts.reading}</div>
-            <div class="text-[10px] text-[#928374] tracking-wider uppercase">Reading</div>
+            <div class="text-[10px] text-[#928374] tracking-wider uppercase">In Progress</div>
           </div>
           <div class="bg-[#1d2021] p-5">
             <div class="text-3xl font-serif text-[#b8bb26] mb-1">{counts.finished}</div>
@@ -210,33 +236,55 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
           </div>
         </div>
 
-        <!-- Filter Tabs -->
+        <!-- Filter Tabs: shelf (always one picked), then that shelf's own status words, then genre -->
         <div class="space-y-2 mb-10" id="filter-tabs">
           <div class="flex flex-wrap items-center gap-2">
             <span class="w-full sm:w-14 text-[10px] text-[#928374] tracking-wider uppercase">Shelf</span>
-            {types.map(t => (
+            {types.map((t, i) => (
               <button
                 type="button"
                 data-type={t.key}
-                aria-pressed={t.key === 'all'}
-                class={`filter-btn px-4 py-2 border text-xs transition-all ${t.key === 'all' ? 'border-[#8ec07c] text-[#8ec07c]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`}
+                aria-pressed={i === 0}
+                class={`filter-btn px-4 py-2 border text-xs transition-all ${i === 0 ? 'border-[#8ec07c] text-[#8ec07c]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`}
               >
                 {t.label}
               </button>
             ))}
           </div>
+          {types.map((t, shelfIndex) => {
+            const shelfItems = items.filter((i) => i.type === t.key);
+            const groups = [
+              { key: 'all', label: '⌕ All', count: shelfItems.length },
+              ...['reading', 'finished', 'planned'].map((key) => ({
+                key,
+                label: `${STATUS_DOTS[key]} ${STATUS_LABELS[t.key][key]}`,
+                count: shelfItems.filter((i) => i.status === key).length,
+              })),
+            ];
+            return (
+              <div class={`status-group flex flex-wrap items-center gap-2 ${shelfIndex > 0 ? 'hidden' : ''}`} data-shelf={t.key}>
+                <span class="w-full sm:w-14 text-[10px] text-[#928374] tracking-wider uppercase">Status</span>
+                {groups.map((s) => (
+                  <button
+                    type="button"
+                    data-filter={s.key}
+                    aria-pressed={s.key === 'all'}
+                    class={`filter-btn px-4 py-2 border text-xs transition-all ${s.key === 'all' ? 'bg-[#3c3836] text-[#ebdbb2] border-[#3c3836]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`}
+                  >
+                    {s.label} <span class="opacity-60">({s.count})</span>
+                  </button>
+                ))}
+              </div>
+            );
+          })}
           <div class="flex flex-wrap items-center gap-2">
-            <span class="w-full sm:w-14 text-[10px] text-[#928374] tracking-wider uppercase">Status</span>
-            {statuses.map(s => (
-              <button
-                type="button"
-                data-filter={s.key}
-                aria-pressed={s.key === 'all'}
-                class={`filter-btn px-4 py-2 border text-xs transition-all ${s.key === 'all' ? 'bg-[#3c3836] text-[#ebdbb2] border-[#3c3836]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`}
-              >
-                {s.label}
-              </button>
-            ))}
+            <span class="w-full sm:w-14 text-[10px] text-[#928374] tracking-wider uppercase">Genre</span>
+            <select
+              id="genre-select"
+              class="bg-[#282828] border border-[#3c3836] text-[#ebdbb2] text-xs px-3 py-2 rounded-sm focus:outline-none focus:border-[#8ec07c]/50 max-w-full"
+              aria-label="Filter by genre"
+            />
+            <span id="genre-hint" class="text-[11px] text-[#928374] italic"></span>
           </div>
         </div>
 
@@ -247,7 +295,8 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
               class="library-card"
               data-type={item.type}
               data-status={item.status}
-              data-search={[item.title, item.author, item.subtitle, ...(item.alt ?? [])].filter(Boolean).join(' ').toLowerCase()}
+              data-genres={(item.genres ?? []).map((g) => g.toLowerCase()).join(' ')}
+              data-search={[item.title, item.author, item.subtitle, ...(item.alt ?? []), ...(item.genres ?? [])].filter(Boolean).join(' ').toLowerCase()}
             >
               {/* Cover: the real one over a coloured spine, which is what stays if the image ever fails */}
               <div class="relative mb-2 aspect-[2/3] overflow-hidden rounded-sm">
@@ -276,8 +325,13 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
                   />
                 )}
                 <span class={`absolute bottom-1.5 left-1.5 z-20 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider rounded-sm text-[#1d2021] ${statusColors[item.status].bg}`}>
-                  {item.status}
+                  {statusLabelOf(item.type, item.status)}
                 </span>
+                {item.score != null && (
+                  <span class="absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 text-[9px] font-mono rounded-sm bg-black/60 text-[#fe8019]" title="Score">
+                    ★{item.score}
+                  </span>
+                )}
               </div>
               
               {/* Item Info */}
@@ -349,7 +403,7 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
         <!-- Footer -->
         <footer class="border-t border-[#3c3836] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#928374] font-mono">
           <span>~/library — reading log</span>
-          <span>anime · manhwa · manga · manhua · movies · games · books</span>
+          <span>anime · manhwa · manga · manhua · movies · webseries · documentaries · games · books</span>
         </footer>
 
       </div>
@@ -357,76 +411,125 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
   </>
 </BaseLayout>
 
-<script>
+<script define:vars={{ genresByShelf, shelfKeys: types.map((t) => t.key) }}>
   // Elements
   const searchInput = document.getElementById('search-input');
   const itemCards = document.querySelectorAll('.library-card');
-  const filterButtons = document.querySelectorAll('.filter-btn');
+  const shelfButtons = document.querySelectorAll('[data-type]');
+  const statusGroups = document.querySelectorAll('.status-group');
+  const genreSelect = document.getElementById('genre-select');
+  const genreHint = document.getElementById('genre-hint');
   const noItemsMsg = document.getElementById('no-items-message');
-  
-  let currentType = 'all';
-  let currentFilter = 'all';
 
-  // Initialize active state based on URL params (?type=anime&filter=planned)
+  // Initialize active state based on URL params (?type=anime&filter=planned&genre=Action).
+  // A shelf is always picked (no "all"), so unknown/old ?type=all falls back to the first shelf.
+  const FILTER_ALIASES = { want: 'planned', watching: 'reading', reading: 'reading', playing: 'reading', watched: 'finished', finished: 'finished', planned: 'planned', all: 'all' };
   const urlParams = new URLSearchParams(window.location.search);
-  currentType = urlParams.get('type') || 'all';
-  currentFilter = urlParams.get('filter') || 'all';
+  let currentType = shelfKeys.includes(urlParams.get('type')) ? urlParams.get('type') : shelfKeys[0];
+  let currentFilter = FILTER_ALIASES[urlParams.get('filter')] ?? 'all';
+  let currentGenre = (urlParams.get('genre') || 'all').toLowerCase();
 
-  // Shelf tabs outline in aqua when active, status tabs fill in
+  // Genre dropdown follows the shelf: rebuilding it drops a genre the shelf doesn't have
+  function buildGenreOptions() {
+    const genres = genresByShelf[currentType] ?? [];
+    if (!genres.length) {
+      genreSelect.innerHTML = '<option value="all">All Genres</option>';
+      genreSelect.disabled = true;
+      currentGenre = 'all';
+      return;
+    }
+    genreSelect.disabled = false;
+    if (currentGenre !== 'all' && !genres.some((g) => g.toLowerCase() === currentGenre)) currentGenre = 'all';
+    genreSelect.innerHTML = '';
+    for (const [value, label] of [['all', 'All Genres'], ...genres.map((g) => [g.toLowerCase(), g])]) {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = label;
+      opt.selected = value === currentGenre;
+      genreSelect.appendChild(opt);
+    }
+  }
+
+  // Shelf tabs outline in aqua when active; only the picked shelf's status group is shown, its active tab filled in
   function paintButtons() {
-    filterButtons.forEach(btn => {
-      const isType = btn.dataset.type !== undefined;
-      const isActive = isType ? btn.dataset.type === currentType : btn.dataset.filter === currentFilter;
-      const active = isType ? 'border-[#8ec07c] text-[#8ec07c]' : 'bg-[#3c3836] text-[#ebdbb2] border-[#3c3836]';
-      btn.className = `filter-btn px-4 py-2 border text-xs transition-all ${isActive ? active : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`;
+    shelfButtons.forEach((btn) => {
+      const isActive = btn.dataset.type === currentType;
+      btn.className = `filter-btn px-4 py-2 border text-xs transition-all ${isActive ? 'border-[#8ec07c] text-[#8ec07c]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`;
       btn.setAttribute('aria-pressed', String(isActive));
     });
+    statusGroups.forEach((group) => {
+      const active = group.dataset.shelf === currentType;
+      group.classList.toggle('hidden', !active);
+      if (!active) return;
+      group.querySelectorAll('[data-filter]').forEach((btn) => {
+        const isActive = btn.dataset.filter === currentFilter;
+        btn.className = `filter-btn px-4 py-2 border text-xs transition-all ${isActive ? 'bg-[#3c3836] text-[#ebdbb2] border-[#3c3836]' : 'text-[#928374] border-[#3c3836] hover:text-[#a89984] hover:border-[#504945]'}`;
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    });
   }
-  paintButtons();
+
+  function pushUrl() {
+    const params = new URLSearchParams();
+    params.set('type', currentType);
+    if (currentFilter !== 'all') params.set('filter', currentFilter);
+    if (currentGenre !== 'all') params.set('genre', currentGenre);
+    window.history.pushState({}, '', `?${params.toString()}`);
+  }
 
   // Core filtering function
   function applyFilters() {
     const query = searchInput.value.toLowerCase();
     let visibleCount = 0;
-    
-    itemCards.forEach(card => {
+
+    itemCards.forEach((card) => {
       const matchesSearch = (card.dataset.search || '').includes(query);
-      const matchesType = currentType === 'all' || card.dataset.type === currentType;
+      const matchesType = card.dataset.type === currentType;
       const matchesFilter = currentFilter === 'all' || card.dataset.status === currentFilter;
-      
-      const isVisible = matchesSearch && matchesType && matchesFilter;
+      const matchesGenre = currentGenre === 'all' || (card.dataset.genres || '').split(' ').includes(currentGenre);
+
+      const isVisible = matchesSearch && matchesType && matchesFilter && matchesGenre;
       card.style.display = isVisible ? '' : 'none';
       if (isVisible) visibleCount++;
     });
 
-    // Toggle empty state message
-    if (noItemsMsg) {
-      noItemsMsg.classList.toggle('hidden', visibleCount > 0);
-    }
+    if (noItemsMsg) noItemsMsg.classList.toggle('hidden', visibleCount > 0);
+    if (genreHint) genreHint.textContent = `${visibleCount} shown`;
   }
 
-  // Initial apply on page load
+  buildGenreOptions();
+  paintButtons();
   applyFilters();
 
-  // Filter button clicks
-  filterButtons.forEach(btn => {
+  // Shelf buttons: switching shelf resets status and genre, since both words differ per shelf
+  shelfButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.type !== undefined) {
-        currentType = btn.dataset.type;
-      } else {
-        currentFilter = btn.dataset.filter;
-      }
+      currentType = btn.dataset.type;
+      currentFilter = 'all';
+      currentGenre = 'all';
+      buildGenreOptions();
       paintButtons();
-
-      // Update URL without reloading
-      const params = new URLSearchParams();
-      if (currentType !== 'all') params.set('type', currentType);
-      if (currentFilter !== 'all') params.set('filter', currentFilter);
-      const query = params.toString();
-      window.history.pushState({}, '', query ? `?${query}` : window.location.pathname);
-
+      pushUrl();
       applyFilters();
     });
+  });
+
+  // Status buttons (inside the visible group)
+  statusGroups.forEach((group) => {
+    group.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        paintButtons();
+        pushUrl();
+        applyFilters();
+      });
+    });
+  });
+
+  genreSelect?.addEventListener('change', () => {
+    currentGenre = genreSelect.value;
+    pushUrl();
+    applyFilters();
   });
 
   // Search input listener
