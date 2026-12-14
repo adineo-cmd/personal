@@ -9,7 +9,7 @@ const mangaOf = (origin) => (media.manga ?? []).filter((item) => item.origin ===
 const shelfOf = (key, tone, items) => ({ key, tone, items });
 const shelves = [
   shelfOf('book', '#3c3836', [
-    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null })),
+    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null, cover: media.existingBookCovers?.[b.title]?.cover ?? null })),
     ...(media.historyBooks ?? []),
   ]),
   shelfOf('anime', '#2f4d4f', media.anime ?? []),
@@ -126,6 +126,9 @@ const isLight = (hex) => {
     .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.22;
 };
+
+// AniList keeps a lighter copy beside the big one; with `sizes` the browser takes it only for a small card
+const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace('/cover/large/', '/cover/medium/')} 230w, ${cover} 460w` : null);
 ---
 
 <BaseLayout title="Library | Aditya Yadav" description="My reading and watchlist — books, manhwa, manga, anime, films and games">
@@ -246,7 +249,7 @@ const isLight = (hex) => {
               data-status={item.status}
               data-search={[item.title, item.author, item.subtitle, ...(item.alt ?? [])].filter(Boolean).join(' ').toLowerCase()}
             >
-              {/* Cover */}
+              {/* Cover: the real one over a coloured spine, which is what stays if the image ever fails */}
               <div class="relative mb-2 aspect-[2/3] overflow-hidden rounded-sm">
                 <div 
                   class="w-full h-full flex items-center justify-center p-3 text-center relative"
@@ -255,14 +258,26 @@ const isLight = (hex) => {
                   <div class="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/10 pointer-events-none"></div>
                   <div class="absolute left-0 top-0 bottom-0 w-px bg-white/20"></div>
                   <span 
-                    class={`font-serif text-xs leading-relaxed relative z-10 line-clamp-3 ${isLight(item.coverColor) ? 'text-[#3c3836]' : 'text-[#ebdbb2]'}`}
+                    class={`spine-title font-serif text-xs leading-relaxed relative z-10 line-clamp-3 ${isLight(item.coverColor) ? 'text-[#3c3836]' : 'text-[#ebdbb2]'}`}
                   >
                     {item.title}
                   </span>
-                  <span class={`absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider rounded-sm text-[#1d2021] ${statusColors[item.status].bg}`}>
-                    {item.status}
-                  </span>
                 </div>
+                {item.cover && (
+                  <img
+                    class="absolute inset-0 z-10 w-full h-full object-cover"
+                    src={item.cover}
+                    srcset={srcsetOf(item.cover)}
+                    sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 270px"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.remove()"
+                  />
+                )}
+                <span class={`absolute bottom-1.5 left-1.5 z-20 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider rounded-sm text-[#1d2021] ${statusColors[item.status].bg}`}>
+                  {item.status}
+                </span>
               </div>
               
               {/* Item Info */}
@@ -416,9 +431,23 @@ const isLight = (hex) => {
 
   // Search input listener
   searchInput?.addEventListener('input', applyFilters);
+
+  // A cover hides the spine title under it; one much wider than the card is shown whole rather than cut at the sides
+  document.querySelectorAll('.library-card img').forEach((img) => {
+    const settle = () => {
+      if (!img.naturalWidth) return;
+      if (img.naturalWidth / img.naturalHeight > 0.72) img.classList.replace('object-cover', 'object-contain');
+      img.closest('.library-card').classList.add('is-covered');
+    };
+    if (img.complete) settle();
+    else img.addEventListener('load', settle);
+  });
 </script>
 
 <style>
+  .library-card.is-covered .spine-title {
+    display: none;
+  }
   .line-clamp-1 {
     display: -webkit-box;
     -webkit-line-clamp: 1;
