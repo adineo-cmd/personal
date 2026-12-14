@@ -9,7 +9,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184951-s8Lg2muPBhdX.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx184951-s8Lg2muPBhdX.jpg",
       "url": "https://anilist.co/anime/184951",
       "alt": [
         "You and I Are Polar Opposites Season 2"
@@ -23,7 +23,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202269-7KNj8s2fSsJJ.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202269-7KNj8s2fSsJJ.jpg",
       "url": "https://anilist.co/anime/202269"
     },
     {
@@ -34,7 +34,7 @@ export const media = {
       "runtime": 24,
       "total": "10h",
       "format": "ONA",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170942-KKcLfQzV57nG.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170942-KKcLfQzV57nG.jpg",
       "url": "https://anilist.co/anime/170942"
     },
     {
@@ -45,7 +45,7 @@ export const media = {
       "runtime": 88,
       "total": "1h 28m",
       "format": "MOVIE",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx578-vU6XcOlb1XFU.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx578-vU6XcOlb1XFU.jpg",
       "url": "https://anilist.co/anime/578"
     },
     {
@@ -56,7 +56,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 24m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116589-KawXHB6sApFt.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116589-KawXHB6sApFt.jpg",
       "url": "https://anilist.co/anime/116589"
     },
     {
@@ -67,7 +67,7 @@ export const media = {
       "runtime": 40,
       "total": "40m",
       "format": "MOVIE",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx130050-rXTPVJ9UGN8Y.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx130050-rXTPVJ9UGN8Y.jpg",
       "url": "https://anilist.co/anime/130050"
     },
     {
@@ -78,7 +78,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171457-nmMIk0gNiWsm.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171457-nmMIk0gNiWsm.jpg",
       "url": "https://anilist.co/anime/171457"
     },
     {
@@ -89,7 +89,7 @@ export const media = {
       "runtime": 83,
       "total": "1h 23m",
       "format": "MOVIE",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx142769-kNyyqpwC9gGV.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142769-kNyyqpwC9gGV.jpg",
       "url": "https://anilist.co/anime/142769"
     },
     {
@@ -100,7 +100,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179696-1MAqXYVXT7IT.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179696-1MAqXYVXT7IT.jpg",
       "url": "https://anilist.co/anime/179696"
     },
     {
@@ -111,7 +111,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180082-IZAlf06G2VVm.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180082-IZAlf06G2VVm.png",
       "url": "https://anilist.co/anime/180082"
     },
     {
@@ -122,7 +122,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181444-Ut9DDUZdfHwg.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181444-Ut9DDUZdfHwg.jpg",
       "url": "https://anilist.co/anime/181444"
     },
     {
@@ -133,7 +133,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128893-Gc2t8b8M0mVu.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-Gc2t8b8M0mVu.jpg",
       "url": "https://anilist.co/anime/128893"
     },
     {
@@ -144,7 +144,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141949-tViCIRHPZAyG.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141949-tViCIRHPZAyG.jpg",
       "url": "https://anilist.co/anime/141949"
     },
     {
@@ -155,7 +155,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx103572-cchriAdH95cQ.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103572-cchriAdH95cQ.png",
       "url": "https://anilist.co/anime/103572"
     },
     {
@@ -166,7 +166,7 @@ export const media = {
       "runtime": 23,
       "total": "9h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx132052-3gDTi19HyW6E.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132052-3gDTi19HyW6E.png",
       "url": "https://anilist.co/anime/132052"
     },
     {
@@ -177,7 +177,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137281-i4UHcGkUi7j6.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137281-i4UHcGkUi7j6.jpg",
       "url": "https://anilist.co/anime/137281"
     },
     {
@@ -188,7 +188,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154965-vZbBRjtmLp7S.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154965-vZbBRjtmLp7S.jpg",
       "url": "https://anilist.co/anime/154965"
     },
     {
@@ -199,7 +199,7 @@ export const media = {
       "runtime": 23,
       "total": "4h 36m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199588-M2vtWicvqNbU.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199588-M2vtWicvqNbU.jpg",
       "url": "https://anilist.co/anime/199588"
     },
     {
@@ -210,7 +210,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx20657-pMZBj6K6mLhi.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20657-pMZBj6K6mLhi.jpg",
       "url": "https://anilist.co/anime/20657"
     },
     {
@@ -221,7 +221,7 @@ export const media = {
       "runtime": 22,
       "total": "4h 2m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9989-hImMg6kCMm6I.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9989-hImMg6kCMm6I.jpg",
       "url": "https://anilist.co/anime/9989"
     },
     {
@@ -232,7 +232,7 @@ export const media = {
       "runtime": 23,
       "total": "4h 59m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1578-gV8IKGhFMOlV.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1578-gV8IKGhFMOlV.png",
       "url": "https://anilist.co/anime/1578"
     },
     {
@@ -243,7 +243,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124080-3i22mRVPBS0T.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124080-3i22mRVPBS0T.jpg",
       "url": "https://anilist.co/anime/124080"
     },
     {
@@ -254,7 +254,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 36m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186497-uwPrNPphXvjP.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx186497-uwPrNPphXvjP.jpg",
       "url": "https://anilist.co/anime/186497"
     },
     {
@@ -265,7 +265,7 @@ export const media = {
       "runtime": 23,
       "total": "3h 50m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97863-79AXrUZ7VQa5.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97863-79AXrUZ7VQa5.jpg",
       "url": "https://anilist.co/anime/97863"
     },
     {
@@ -276,7 +276,7 @@ export const media = {
       "runtime": 24,
       "total": "10h 24m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180136-gtMTCRlOD4OE.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180136-gtMTCRlOD4OE.jpg",
       "url": "https://anilist.co/anime/180136"
     },
     {
@@ -287,7 +287,7 @@ export const media = {
       "runtime": 24,
       "total": "5h 12m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx146065-IjirxRK26O03.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146065-IjirxRK26O03.png",
       "url": "https://anilist.co/anime/146065"
     },
     {
@@ -298,7 +298,7 @@ export const media = {
       "runtime": 98,
       "total": "1h 38m",
       "format": "MOVIE",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113596-LKA0bYJGjLnB.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113596-LKA0bYJGjLnB.jpg",
       "url": "https://anilist.co/anime/113596"
     },
     {
@@ -312,7 +312,7 @@ export const media = {
       "runtime": 23,
       "total": "4h 36m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14833-6M3yEmu4SJkH.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14833-6M3yEmu4SJkH.png",
       "url": "https://anilist.co/anime/14833"
     },
     {
@@ -323,7 +323,7 @@ export const media = {
       "runtime": 24,
       "total": "4h 48m",
       "format": "TV",
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141182-xNtdR0PenhRR.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141182-xNtdR0PenhRR.jpg",
       "url": "https://anilist.co/anime/141182"
     }
   ],
@@ -335,7 +335,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx106130-yPNeuSu75ey1.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx106130-yPNeuSu75ey1.jpg",
       "url": "https://anilist.co/manga/106130"
     },
     {
@@ -345,7 +345,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx135325-YAhEGWro8zFK.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx135325-YAhEGWro8zFK.jpg",
       "url": "https://anilist.co/manga/135325"
     },
     {
@@ -355,7 +355,7 @@ export const media = {
       "totalChapters": 153,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx113328-oFbeeqHFXNxr.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx113328-oFbeeqHFXNxr.jpg",
       "url": "https://anilist.co/manga/113328"
     },
     {
@@ -365,7 +365,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": 2020,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128067-wnLBg6Cy1ncs.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx128067-wnLBg6Cy1ncs.jpg",
       "url": "https://anilist.co/manga/128067"
     },
     {
@@ -375,7 +375,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx182066-kqOV7WW1DAH4.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx182066-kqOV7WW1DAH4.jpg",
       "url": "https://anilist.co/manga/182066",
       "alt": [
         "The Regressed Mercenary's Machinations"
@@ -388,7 +388,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx184347-lDVGEttgQHbY.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx184347-lDVGEttgQHbY.jpg",
       "url": "https://anilist.co/manga/184347"
     },
     {
@@ -398,7 +398,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx136220-u9sewv3u02mN.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx136220-u9sewv3u02mN.jpg",
       "url": "https://anilist.co/manga/136220"
     },
     {
@@ -408,7 +408,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": null,
-      "cover": null,
+      "cover": "https://swebtoon-phinf.pstatic.net/20261128_100/1795831870376ltEaP_JPEG/4Thumb_Poster__1_.jpg",
       "url": null,
       "alt": [
         "Primal Hunter"
@@ -421,7 +421,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx189691-TYkHsBOxbQW8.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx189691-TYkHsBOxbQW8.jpg",
       "url": "https://anilist.co/manga/189691"
     },
     {
@@ -431,7 +431,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx196459-rkDV9kItBkN4.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx196459-rkDV9kItBkN4.jpg",
       "url": "https://anilist.co/manga/196459"
     },
     {
@@ -441,7 +441,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx199496-6L3U7A9ySCry.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx199496-6L3U7A9ySCry.jpg",
       "url": "https://anilist.co/manga/199496"
     },
     {
@@ -451,7 +451,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": 2022,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx144939-znZFKewRGtqE.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx144939-znZFKewRGtqE.jpg",
       "url": "https://anilist.co/manga/144939"
     },
     {
@@ -461,7 +461,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx187656-NCqos7cMdxg4.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx187656-NCqos7cMdxg4.jpg",
       "url": "https://anilist.co/manga/187656"
     },
     {
@@ -481,7 +481,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": 2023,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172619-LSoXY45QAas4.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx172619-LSoXY45QAas4.jpg",
       "url": "https://anilist.co/manga/172619"
     },
     {
@@ -491,7 +491,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": null,
-      "cover": null,
+      "cover": "https://shared-comic.pstatic.net/thumb/webtoon/851688/thumbnail/thumbnail_IMAG21_bf66886b-1588-4f31-bf12-aac30a388416.jpg",
       "url": null
     },
     {
@@ -501,7 +501,7 @@ export const media = {
       "totalChapters": 170,
       "origin": "manga",
       "year": 2007,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx37375-wkgev4kXhamw.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx37375-wkgev4kXhamw.png",
       "url": "https://anilist.co/manga/37375"
     },
     {
@@ -510,8 +510,8 @@ export const media = {
       "chapter": 7,
       "totalChapters": null,
       "origin": "manga",
-      "year": null,
-      "cover": null,
+      "year": 2015,
+      "cover": "https://swebtoon-phinf.pstatic.net/20250204_283/1738645887208MHEPK_JPEG/1229.jpg",
       "url": null
     },
     {
@@ -521,7 +521,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": 2023,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx170400-yMIuOIboWuoO.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx170400-yMIuOIboWuoO.jpg",
       "url": "https://anilist.co/manga/170400"
     },
     {
@@ -531,7 +531,7 @@ export const media = {
       "totalChapters": 62,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx107720-nIiuP9q4R1Uh.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx107720-nIiuP9q4R1Uh.jpg",
       "url": "https://anilist.co/manga/107720"
     },
     {
@@ -541,7 +541,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx197177-CzstSuQQcQt8.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx197177-CzstSuQQcQt8.jpg",
       "url": "https://anilist.co/manga/197177"
     },
     {
@@ -551,7 +551,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx154836-Zol608LrEpiA.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx154836-Zol608LrEpiA.jpg",
       "url": "https://anilist.co/manga/154836"
     },
     {
@@ -571,7 +571,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159441-9W8201jAT9Yv.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx159441-9W8201jAT9Yv.jpg",
       "url": "https://anilist.co/manga/159441"
     },
     {
@@ -581,7 +581,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx150170-90fcXGkCcfZ1.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx150170-90fcXGkCcfZ1.png",
       "url": "https://anilist.co/manga/150170"
     },
     {
@@ -590,8 +590,8 @@ export const media = {
       "chapter": 2,
       "totalChapters": null,
       "origin": "manga",
-      "year": null,
-      "cover": null,
+      "year": 2026,
+      "cover": "https://shared-comic.pstatic.net/thumb/webtoon/850214/thumbnail/thumbnail_IMAG21_38079741-6a35-462b-824a-8846e2e6b8e4.jpg",
       "url": null
     },
     {
@@ -601,7 +601,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx196475-Cefs7SGU6MSh.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx196475-Cefs7SGU6MSh.jpg",
       "url": "https://anilist.co/manga/196475"
     },
     {
@@ -610,8 +610,8 @@ export const media = {
       "chapter": 2,
       "totalChapters": null,
       "origin": "manga",
-      "year": null,
-      "cover": null,
+      "year": 2026,
+      "cover": "https://shared-comic.pstatic.net/thumb/webtoon/850214/thumbnail/thumbnail_IMAG21_38079741-6a35-462b-824a-8846e2e6b8e4.jpg",
       "url": null
     },
     {
@@ -621,7 +621,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": 2021,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx141705-2OMBDYY5Tguc.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx141705-2OMBDYY5Tguc.jpg",
       "url": "https://anilist.co/manga/141705"
     },
     {
@@ -631,7 +631,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx153513-dzG6p5H2wrN2.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx153513-dzG6p5H2wrN2.jpg",
       "url": "https://anilist.co/manga/153513"
     },
     {
@@ -641,7 +641,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx149332-adkSyOFY3c5U.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx149332-adkSyOFY3c5U.jpg",
       "url": "https://anilist.co/manga/149332"
     },
     {
@@ -651,7 +651,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx175946-2JKP3rRr3LMa.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx175946-2JKP3rRr3LMa.jpg",
       "url": "https://anilist.co/manga/175946"
     },
     {
@@ -661,7 +661,7 @@ export const media = {
       "totalChapters": 90,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160879-pLnpL0SDpcRU.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx160879-pLnpL0SDpcRU.jpg",
       "url": "https://anilist.co/manga/160879"
     },
     {
@@ -671,7 +671,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx159930-qK1P4BNQL0zG.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx159930-qK1P4BNQL0zG.jpg",
       "url": "https://anilist.co/manga/159930"
     },
     {
@@ -681,7 +681,7 @@ export const media = {
       "totalChapters": 53,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx187189-B5zA4zPh3UJA.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx187189-B5zA4zPh3UJA.jpg",
       "url": "https://anilist.co/manga/187189"
     },
     {
@@ -691,7 +691,7 @@ export const media = {
       "totalChapters": 268,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx113488-0ghq0eEnftk0.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx113488-0ghq0eEnftk0.jpg",
       "url": "https://anilist.co/manga/113488"
     },
     {
@@ -701,7 +701,7 @@ export const media = {
       "totalChapters": 314,
       "origin": "manhua",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx143355-6bz7K2PSZ5PM.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx143355-6bz7K2PSZ5PM.jpg",
       "url": "https://anilist.co/manga/143355"
     },
     {
@@ -710,8 +710,8 @@ export const media = {
       "chapter": 1,
       "totalChapters": null,
       "origin": "manga",
-      "year": null,
-      "cover": null,
+      "year": 2015,
+      "cover": "https://cdn.mangaupdates.com/image/i390569.jpg",
       "url": null
     },
     {
@@ -721,7 +721,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx174515-Ujnhdtynaedo.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx174515-Ujnhdtynaedo.png",
       "url": "https://anilist.co/manga/174515"
     },
     {
@@ -731,7 +731,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx180891-ZBbyOWSYI41R.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx180891-ZBbyOWSYI41R.jpg",
       "url": "https://anilist.co/manga/180891"
     },
     {
@@ -741,7 +741,7 @@ export const media = {
       "totalChapters": 151,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx33438-pBfMEC42XhCA.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx33438-pBfMEC42XhCA.png",
       "url": "https://anilist.co/manga/33438"
     },
     {
@@ -751,7 +751,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx205969-t2gVGvghoJvi.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx205969-t2gVGvghoJvi.jpg",
       "url": "https://anilist.co/manga/205969",
       "alt": [
         "Daytime in the Bunker"
@@ -764,7 +764,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx110472-jxJG7CZ3lf4d.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx110472-jxJG7CZ3lf4d.jpg",
       "url": "https://anilist.co/manga/110472"
     },
     {
@@ -784,7 +784,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx136087-w8AhHWC9F85U.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx136087-w8AhHWC9F85U.jpg",
       "url": "https://anilist.co/manga/136087"
     },
     {
@@ -794,7 +794,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx194727-QJfroi5vkpIr.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx194727-QJfroi5vkpIr.jpg",
       "url": "https://anilist.co/manga/194727"
     },
     {
@@ -814,7 +814,7 @@ export const media = {
       "totalChapters": 78,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192078-E20x1VBxZtf9.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx192078-E20x1VBxZtf9.jpg",
       "url": "https://anilist.co/manga/192078"
     },
     {
@@ -824,7 +824,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx154782-f3XRZqf5nnd3.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx154782-f3XRZqf5nnd3.png",
       "url": "https://anilist.co/manga/154782",
       "alt": [
         "Helmut (Kim Nan Sae)"
@@ -837,7 +837,7 @@ export const media = {
       "totalChapters": 160,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx111782-J4402XvuZwQG.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx111782-J4402XvuZwQG.png",
       "url": "https://anilist.co/manga/111782"
     },
     {
@@ -847,7 +847,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx179495-JzQB8WjzRV3c.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx179495-JzQB8WjzRV3c.jpg",
       "url": "https://anilist.co/manga/179495"
     },
     {
@@ -857,7 +857,7 @@ export const media = {
       "totalChapters": 3,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx118647-puV0V8OTl6VA.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx118647-puV0V8OTl6VA.png",
       "url": "https://anilist.co/manga/118647",
       "alt": [
         "Kuchi ga Saketemo Kimi ni wa"
@@ -870,7 +870,7 @@ export const media = {
       "totalChapters": 49,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx102896-4uSAJBlMLyhd.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx102896-4uSAJBlMLyhd.png",
       "url": "https://anilist.co/manga/102896"
     },
     {
@@ -880,7 +880,7 @@ export const media = {
       "totalChapters": 202,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx119521-qYqxFvn0NnXo.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx119521-qYqxFvn0NnXo.png",
       "url": "https://anilist.co/manga/119521"
     },
     {
@@ -890,7 +890,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx120980-RZ9WLd0o9hyo.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx120980-RZ9WLd0o9hyo.jpg",
       "url": "https://anilist.co/manga/120980"
     },
     {
@@ -900,7 +900,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx186558-5xNKgSX8aXQi.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx186558-5xNKgSX8aXQi.jpg",
       "url": "https://anilist.co/manga/186558"
     },
     {
@@ -910,7 +910,7 @@ export const media = {
       "totalChapters": 182,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx33285-yjuQDsJCNFjb.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx33285-yjuQDsJCNFjb.jpg",
       "url": "https://anilist.co/manga/33285"
     },
     {
@@ -920,7 +920,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx155485-YlWPkBFvWG3v.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx155485-YlWPkBFvWG3v.jpg",
       "url": "https://anilist.co/manga/155485"
     },
     {
@@ -930,7 +930,7 @@ export const media = {
       "totalChapters": 52,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx132705-6BjRegalJnF9.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132705-6BjRegalJnF9.jpg",
       "url": "https://anilist.co/manga/132705"
     },
     {
@@ -940,7 +940,7 @@ export const media = {
       "totalChapters": 230,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx119701-40dFpU3TkwLt.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx119701-40dFpU3TkwLt.jpg",
       "url": "https://anilist.co/manga/119701"
     },
     {
@@ -950,7 +950,7 @@ export const media = {
       "totalChapters": 141,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx100954-xY0Vw2sRRo8t.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx100954-xY0Vw2sRRo8t.png",
       "url": "https://anilist.co/manga/100954",
       "alt": [
         "Sweet Home (KIM Carnby)"
@@ -963,7 +963,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114605-MYUWMsdjry6m.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx114605-MYUWMsdjry6m.jpg",
       "url": "https://anilist.co/manga/114605"
     },
     {
@@ -983,7 +983,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx144957-h0qIwRwxOEdg.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx144957-h0qIwRwxOEdg.jpg",
       "url": "https://anilist.co/manga/144957"
     },
     {
@@ -993,7 +993,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx164857-MVeV0leMZb0m.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx164857-MVeV0leMZb0m.jpg",
       "url": "https://anilist.co/manga/164857"
     },
     {
@@ -1003,7 +1003,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx180890-GRVR4m4ImzQN.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx180890-GRVR4m4ImzQN.jpg",
       "url": "https://anilist.co/manga/180890"
     },
     {
@@ -1023,7 +1023,7 @@ export const media = {
       "totalChapters": 130,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx121565-JaDVhpjegXvw.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx121565-JaDVhpjegXvw.jpg",
       "url": "https://anilist.co/manga/121565"
     },
     {
@@ -1033,7 +1033,7 @@ export const media = {
       "totalChapters": 144,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx63327-glC9cDxYBja9.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx63327-glC9cDxYBja9.png",
       "url": "https://anilist.co/manga/63327"
     },
     {
@@ -1043,7 +1043,7 @@ export const media = {
       "totalChapters": 181,
       "origin": "manga",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx85611-Asb0BNP23NsJ.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx85611-Asb0BNP23NsJ.png",
       "url": "https://anilist.co/manga/85611",
       "alt": [
         "Toukyou Ghoul:re"
@@ -1056,7 +1056,7 @@ export const media = {
       "totalChapters": 160,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx111782-J4402XvuZwQG.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx111782-J4402XvuZwQG.png",
       "url": "https://anilist.co/manga/111782"
     },
     {
@@ -1086,7 +1086,7 @@ export const media = {
       "totalChapters": 90,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx87182-IzQPmqcfFQxe.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx87182-IzQPmqcfFQxe.jpg",
       "url": "https://anilist.co/manga/87182"
     },
     {
@@ -1096,7 +1096,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx134191-xqewmy4yDSfR.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx134191-xqewmy4yDSfR.jpg",
       "url": "https://anilist.co/manga/134191"
     },
     {
@@ -1106,7 +1106,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx184502-uu4QoBUwEfNH.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx184502-uu4QoBUwEfNH.jpg",
       "url": "https://anilist.co/manga/184502"
     },
     {
@@ -1116,7 +1116,7 @@ export const media = {
       "totalChapters": 372,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx118598-GQop94yvdmtd.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx118598-GQop94yvdmtd.jpg",
       "url": "https://anilist.co/manga/118598"
     },
     {
@@ -1126,7 +1126,7 @@ export const media = {
       "totalChapters": 68,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx108952-wHZSxlOQxmxQ.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx108952-wHZSxlOQxmxQ.jpg",
       "url": "https://anilist.co/manga/108952"
     },
     {
@@ -1146,7 +1146,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx149332-adkSyOFY3c5U.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx149332-adkSyOFY3c5U.jpg",
       "url": "https://anilist.co/manga/149332"
     },
     {
@@ -1156,7 +1156,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx118424-JbTApgnIP1ON.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx118424-JbTApgnIP1ON.jpg",
       "url": "https://anilist.co/manga/118424"
     },
     {
@@ -1166,7 +1166,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128882-UxgmKbYEjuEz.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx128882-UxgmKbYEjuEz.jpg",
       "url": "https://anilist.co/manga/128882"
     },
     {
@@ -1176,7 +1176,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx179495-JzQB8WjzRV3c.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx179495-JzQB8WjzRV3c.jpg",
       "url": "https://anilist.co/manga/179495"
     },
     {
@@ -1186,7 +1186,7 @@ export const media = {
       "totalChapters": 266,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx116506-D6cG2hsUzSpx.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx116506-D6cG2hsUzSpx.jpg",
       "url": "https://anilist.co/manga/116506"
     },
     {
@@ -1196,7 +1196,7 @@ export const media = {
       "totalChapters": 21,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx100568-4BC0PsdwU4bL.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx100568-4BC0PsdwU4bL.png",
       "url": "https://anilist.co/manga/100568"
     },
     {
@@ -1206,7 +1206,7 @@ export const media = {
       "totalChapters": 58,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx109794-81eBLo7RAwdk.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx109794-81eBLo7RAwdk.jpg",
       "url": "https://anilist.co/manga/109794"
     },
     {
@@ -1216,7 +1216,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx204435-Y2uhnmv1Z8Fk.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx204435-Y2uhnmv1Z8Fk.jpg",
       "url": "https://anilist.co/manga/204435"
     },
     {
@@ -1226,7 +1226,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx175262-shGEYbbfLHDD.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx175262-shGEYbbfLHDD.jpg",
       "url": "https://anilist.co/manga/175262"
     },
     {
@@ -1236,7 +1236,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx204974-SZoqdyhxoLRH.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx204974-SZoqdyhxoLRH.jpg",
       "url": "https://anilist.co/manga/204974"
     },
     {
@@ -1246,7 +1246,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx211415-48bZCBa6uZd9.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx211415-48bZCBa6uZd9.jpg",
       "url": "https://anilist.co/manga/211415"
     },
     {
@@ -1256,7 +1256,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx214453-dBlfhFxso8j7.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx214453-dBlfhFxso8j7.jpg",
       "url": "https://anilist.co/manga/214453"
     },
     {
@@ -1266,7 +1266,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx195099-ThVeY0nVIsGc.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx195099-ThVeY0nVIsGc.jpg",
       "url": "https://anilist.co/manga/195099"
     },
     {
@@ -1276,7 +1276,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": null,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx217014-z5Q9Nwztr0zf.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx217014-z5Q9Nwztr0zf.jpg",
       "url": "https://anilist.co/manga/217014"
     },
     {
@@ -1299,7 +1299,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": 2021,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx132144-i5B4VnG9sRgh.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132144-i5B4VnG9sRgh.png",
       "url": "https://anilist.co/manga/132144"
     },
     {
@@ -1312,7 +1312,7 @@ export const media = {
       "totalChapters": null,
       "origin": "manhwa",
       "year": 2022,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx155877-PUc5p4lKSZsS.png",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx155877-PUc5p4lKSZsS.png",
       "url": "https://anilist.co/manga/155877"
     },
     {
@@ -1322,7 +1322,7 @@ export const media = {
       "totalChapters": 153,
       "origin": "manhwa",
       "year": 2020,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx117536-tnTMgXV1V5KB.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx117536-tnTMgXV1V5KB.jpg",
       "url": "https://anilist.co/manga/117536"
     },
     {
@@ -1335,7 +1335,7 @@ export const media = {
       "totalChapters": 238,
       "origin": "manhwa",
       "year": 2011,
-      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx85174-F2poera1nidn.jpg",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx85174-F2poera1nidn.jpg",
       "url": "https://anilist.co/manga/85174"
     }
   ],
@@ -1451,7 +1451,7 @@ export const media = {
     {
       "title": "World War Z: Aftermath",
       "status": "watched",
-      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/699130/header.jpg"
+      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/699130/library_600x900.jpg"
     }
   ],
   "historyBooks": [
@@ -1461,7 +1461,7 @@ export const media = {
       "status": "reading",
       "pages": null,
       "year": 1995,
-      "cover": "https://covers.openlibrary.org/b/id/462280-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/462280-L.jpg"
     },
     {
       "title": "Powerlifting: The Complete Guide to Technique, Training, and Competition",
@@ -1469,7 +1469,7 @@ export const media = {
       "status": "reading",
       "pages": null,
       "year": 2018,
-      "cover": "https://covers.openlibrary.org/b/id/13451129-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/13451129-L.jpg"
     },
     {
       "title": "Biomechanics of Human Motion: Applications in the Martial Arts",
@@ -1477,7 +1477,7 @@ export const media = {
       "status": "reading",
       "pages": null,
       "year": 2012,
-      "cover": "https://covers.openlibrary.org/b/id/13454010-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/13454010-L.jpg"
     },
     {
       "title": "Supertraining",
@@ -1485,15 +1485,15 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 2000,
-      "cover": "https://covers.openlibrary.org/b/id/9598372-M.jpg"
+      "cover": "https://pictures.abebooks.com/isbn/9788890403811-us.jpg"
     },
     {
       "title": "Comprehensive Anatomy for Martial Arts",
-      "author": "Sang H. Kim",
+      "author": "Barry A. Broughton",
       "status": "want",
       "pages": null,
-      "year": null,
-      "cover": null
+      "year": 2022,
+      "cover": "https://pictures.abebooks.com/isbn/9781939263957-us.jpg"
     },
     {
       "title": "The Muscle and Strength Pyramid: Training",
@@ -1501,7 +1501,7 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 2019,
-      "cover": "https://covers.openlibrary.org/b/id/13235877-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/13235877-L.jpg"
     },
     {
       "title": "The Reactive Training Manual",
@@ -1509,15 +1509,15 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 2014,
-      "cover": "https://covers.openlibrary.org/b/id/12625875-M.jpg"
+      "cover": "https://images.gr-assets.com/books/1390283458l/6098075.jpg"
     },
     {
       "title": "Ed Coan: The Core Manual",
       "author": "Ed Coan",
       "status": "want",
       "pages": null,
-      "year": 1912,
-      "cover": "https://covers.openlibrary.org/b/id/1935471-M.jpg"
+      "year": null,
+      "cover": null
     },
     {
       "title": "Dim-Mak Point Location",
@@ -1525,23 +1525,23 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 1993,
-      "cover": "https://covers.openlibrary.org/b/id/664924-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/664924-L.jpg"
     },
     {
       "title": "The Art and Business of Barbering",
-      "author": "Joseph Jenkins",
+      "author": "WendyCutz G.",
       "status": "want",
       "pages": null,
-      "year": 1975,
-      "cover": "https://covers.openlibrary.org/b/id/4481773-M.jpg"
+      "year": 2023,
+      "cover": "https://m.media-amazon.com/images/I/71yilVUMGgL.jpg"
     },
     {
       "title": "Man vs. Hair",
-      "author": "Jay Small",
+      "author": "Kieron Webb",
       "status": "want",
       "pages": null,
-      "year": 1975,
-      "cover": null
+      "year": 2017,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication127/v4/5e/85/73/5e857340-b6d6-0342-df33-61cbadfd124f/9780762462506.jpg/600x600bb.jpg"
     },
     {
       "title": "Pocket Ref",
@@ -1549,7 +1549,7 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 1996,
-      "cover": "https://covers.openlibrary.org/b/id/931848-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/931848-L.jpg"
     },
     {
       "title": "Cracking the Coding Interview",
@@ -1557,7 +1557,7 @@ export const media = {
       "status": "reading",
       "pages": null,
       "year": 2010,
-      "cover": "https://covers.openlibrary.org/b/id/7276811-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/7276811-L.jpg"
     },
     {
       "title": "System Design Interview: An Insider's Guide",
@@ -1565,7 +1565,7 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 2020,
-      "cover": "https://covers.openlibrary.org/b/id/11916707-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/11916707-L.jpg"
     },
     {
       "title": "Elements of Programming Interviews",
@@ -1573,7 +1573,7 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": 2017,
-      "cover": "https://covers.openlibrary.org/b/id/13701849-M.jpg"
+      "cover": "https://covers.openlibrary.org/b/id/13701849-L.jpg"
     },
     {
       "title": "The Bodybuilding Transformation System Guidebook",
@@ -1581,7 +1581,7 @@ export const media = {
       "status": "reading",
       "pages": null,
       "year": null,
-      "cover": null
+      "cover": "https://cdn.shopify.com/s/files/1/0630/1794/3286/files/ProgramCover.png?v=1759432267&width=600&format=jpg"
     },
     {
       "title": "Fundamentals Hypertrophy Program",
@@ -1589,31 +1589,31 @@ export const media = {
       "status": "want",
       "pages": null,
       "year": null,
-      "cover": null
+      "cover": "https://cdn.shopify.com/s/files/1/0630/1794/3286/products/FundamentalsHypertrophyProgram.png?v=1795483205&width=600"
     },
     {
       "title": "Push Pull Legs 2",
       "author": "Jeff Nippard",
       "status": "want",
       "pages": null,
-      "year": 1975,
-      "cover": null
+      "year": null,
+      "cover": "https://cdn.shopify.com/s/files/1/0630/1794/3286/products/Intermediate-AdvancedPushPullLegsHypertrophyProgram.png?v=1795484536&width=600"
     },
     {
       "title": "GET READY MANUAL & CHECKLIST",
-      "author": "unknown",
+      "author": "Jeff Nippard",
       "status": "want",
       "pages": null,
-      "year": 1988,
+      "year": null,
       "cover": null
     },
     {
       "title": "Movement for Every Body",
-      "author": "Marc Farrow",
+      "author": "Marcia Dernie",
       "status": "want",
       "pages": null,
-      "year": 1996,
-      "cover": null
+      "year": 2024,
+      "cover": "https://covers.openlibrary.org/b/id/14797033-L.jpg"
     },
     {
       "title": "Dictionary of Critical Thinking",
@@ -1625,11 +1625,11 @@ export const media = {
     },
     {
       "title": "The Sociology Project 2.0",
-      "author": null,
+      "author": "Jeff Manza, Richard Arum & Lynne Haney",
       "status": "want",
       "pages": null,
-      "year": null,
-      "cover": null
+      "year": 2016,
+      "cover": "https://covers.openlibrary.org/b/id/13876960-L.jpg"
     }
   ],
   "passed": [
@@ -1652,62 +1652,62 @@ export const media = {
   ],
   "existingBookCovers": {
     "Atomic Habits": {
-      "cover": "https://covers.openlibrary.org/b/id/12539702-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/12539702-L.jpg",
       "pages": null,
       "year": 2016
     },
     "The Pragmatic Programmer": {
-      "cover": "https://covers.openlibrary.org/b/id/10143650-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/10143650-L.jpg",
       "pages": null,
       "year": 1999
     },
     "Deep Work": {
-      "cover": "https://covers.openlibrary.org/b/id/7988607-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/7988607-L.jpg",
       "pages": null,
       "year": 2016
     },
     "Building a Second Brain": {
-      "cover": "https://covers.openlibrary.org/b/id/12372866-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/12372866-L.jpg",
       "pages": null,
       "year": 2022
     },
     "Thinking, Fast and Slow": {
-      "cover": "https://covers.openlibrary.org/b/id/13290711-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/13290711-L.jpg",
       "pages": null,
       "year": 2011
     },
     "Meditations": {
-      "cover": "https://covers.openlibrary.org/b/id/13202688-M.jpg",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/e5/d4/09/e5d40967-3fd7-f7c2-94b8-603dbaca2db7/9781588361738.d.jpg/600x600bb.jpg",
       "pages": null,
       "year": 2003
     },
     "The Almanack of Naval Ravikant": {
-      "cover": "https://covers.openlibrary.org/b/id/10449931-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/10449931-L.jpg",
       "pages": null,
       "year": 2020
     },
     "Show Your Work!": {
-      "cover": "https://covers.openlibrary.org/b/id/7284188-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/7284188-L.jpg",
       "pages": null,
       "year": 2014
     },
     "Can't Hurt Me": {
-      "cover": "https://covers.openlibrary.org/b/id/8305903-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/8305903-L.jpg",
       "pages": null,
       "year": 2018
     },
     "The Art of War": {
-      "cover": "https://covers.openlibrary.org/b/id/4849549-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/4849549-L.jpg",
       "pages": null,
       "year": 1900
     },
     "Sapiens": {
-      "cover": "https://covers.openlibrary.org/b/id/8634250-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/8634250-L.jpg",
       "pages": null,
       "year": 2011
     },
     "The Lean Startup": {
-      "cover": "https://covers.openlibrary.org/b/id/7104760-M.jpg",
+      "cover": "https://covers.openlibrary.org/b/id/7104760-L.jpg",
       "pages": null,
       "year": 2011
     }
