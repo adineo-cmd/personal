@@ -86,7 +86,7 @@ const subtitleOf = (type, item) => {
 };
 
 // Every shelf in one list: in progress first, then finished, then planned.
-// Within a status, my own entries come first (A-Z), then the Top-100 list in its ranked order.
+// Within a status, my own entries come first (A-Z), then the chart entries by popularity.
 const rank = { reading: 0, finished: 1, planned: 2 };
 const byAz = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' });
 const items = shelves.flatMap((shelf) =>
@@ -95,6 +95,7 @@ const items = shelves.flatMap((shelf) =>
     .sort((a, b) =>
       rank[a.status] - rank[b.status] ||
       (a.top ? 1 : 0) - (b.top ? 1 : 0) ||
+      (b.pop ?? -1) - (a.pop ?? -1) ||
       (a.top ?? 0) - (b.top ?? 0) ||
       byAz(a, b))
 );
