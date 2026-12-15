@@ -352,6 +352,16 @@ const totalItems = roomCats.reduce((n, c) => n + c.items.length, 0) + carryCats.
         </footer>
       </div>
     </div>
+
+    <script>
+      // Bring the newly picked tier's panel into view (tabs are far above the panel on small screens)
+      document.querySelectorAll('.tier-tab').forEach((label) => {
+        label.addEventListener('click', () => {
+          const panel = document.getElementById('panel-' + label.getAttribute('for')?.slice(5));
+          panel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    </script>
   </>
 </BaseLayout>
 

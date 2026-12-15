@@ -5,7 +5,8 @@ import { homeTrainingDB } from '../data/homeTraining.js';
 
 // ================= RENDERER FOR HOME TRAINING CATEGORIES =================
 function renderHomeCategory(catKey, catData) {
-  let h = `<div class="mb-6"><h3 class="text-lg font-medium text-[#ebdbb2] mb-1">${catData.name}</h3><p class="text-sm text-[#928374] mb-4">${catData.description}</p>`;
+  const catTitle = catData.name || catData.title || ({ calisthenics: 'Calisthenics', martialarts: 'Martial Arts', mobility: 'Mobility & Stretching' })[catKey] || catKey;
+  let h = `<div class="mb-6"><h3 class="text-lg font-medium text-[#ebdbb2] mb-1">${catTitle}</h3><p class="text-sm text-[#928374] mb-4">${catData.description}</p>`;
   if(catData.equipment) {
     h += `<div class="text-[11px] text-[#928374] mb-4 p-2 bg-[#282828]/50 rounded border border-[#3c3836]">🛠️ Recommended: ${catData.equipment.join(', ')}</div>`;
   }

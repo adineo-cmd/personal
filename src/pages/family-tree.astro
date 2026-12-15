@@ -70,10 +70,12 @@ import { familyLineage } from '../data/family.js';
             </div>
           </div>
           <div class="flex gap-px">
-            <button id="btnTree" class="view-btn active font-['DM_Mono',monospace] text-[10px] tracking-[0.1em] uppercase py-2.25 px-4 border border-[#8ec07c] bg-[rgba(142,192,124,0.06)] text-[#8ec07c] cursor-pointer transition-all" data-view="tree">⊛ Tree</button>
-            <button id="btnList" class="view-btn font-['DM_Mono',monospace] text-[10px] tracking-[0.1em] uppercase py-2.25 px-4 border border-[#3c3836] bg-transparent text-[#928374] cursor-pointer transition-all hover:text-[#8ec07c] hover:border-[#8ec07c]" data-view="list">≡ List</button>
+            <button id="btnTree" class="view-btn active font-['DM_Mono',monospace] text-[10px] tracking-[0.1em] uppercase py-2.5 px-4 min-h-[38px] border border-[#8ec07c] bg-[rgba(142,192,124,0.06)] text-[#8ec07c] cursor-pointer transition-all" data-view="tree">⊛ Tree</button>
+            <button id="btnList" class="view-btn font-['DM_Mono',monospace] text-[10px] tracking-[0.1em] uppercase py-2.5 px-4 min-h-[38px] border border-[#3c3836] bg-transparent text-[#928374] cursor-pointer transition-all hover:text-[#8ec07c] hover:border-[#8ec07c]" data-view="list">≡ List</button>
           </div>
         </div>
+
+        <div class="md:hidden font-mono text-[10px] tracking-[0.08em] text-[#928374] mt-3 mb-1">Swipe sideways to explore the tree →</div>
 
         <!-- Tree View -->
         <div id="treeView" class="view-section overflow-x-auto pb-5 -mx-4 md:-mx-9 px-4 md:px-9">
@@ -247,6 +249,15 @@ import { familyLineage } from '../data/family.js';
       @media (min-width: 768px) {
         .gen-row {
           margin-bottom: 80px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .tree-canvas {
+          min-width: 1040px;
+        }
+        .tree-canvas .pnode {
+          width: 134px !important;
         }
       }
     </style>
@@ -467,15 +478,19 @@ import { familyLineage } from '../data/family.js';
            }
         }
         
-        window.addEventListener('resize', () => {
-          if (!document.getElementById('treeView').classList.contains('hidden')) {
-            setTimeout(drawConnections, 100);
-          }
-        });
+        if (!window.__ftResizeBound) {
+          window.__ftResizeBound = true;
+          window.addEventListener('resize', () => {
+            if (!document.getElementById('treeView').classList.contains('hidden')) {
+              setTimeout(drawConnections, 100);
+            }
+          });
+        }
       }
 
-      // Initial draw
+      // Initial draw (and again once webfonts land, since node heights move)
       setTimeout(drawConnections, 250);
+      document.fonts?.ready.then(() => setTimeout(drawConnections, 60)).catch(() => {});
     </script>
   </>
 </BaseLayout>

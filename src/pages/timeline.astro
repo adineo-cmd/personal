@@ -669,64 +669,24 @@ const getYearSubtitle = (year: string): string => {
         font-size: 64px;
       }
 
+      /* Mobile: keep the left year rail (narrower, sticky), same as desktop */
       .tl-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 68px 1fr;
+        margin-top: 40px;
       }
 
-      /* Mobile Year Navigation - Horizontal Scrollable */
       .year-nav {
-        position: static;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        gap: 6px;
-        margin-bottom: 32px;
-        padding-bottom: 0;
-        border-bottom: none;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        padding: 4px;
-      }
-
-      .year-nav::-webkit-scrollbar {
-        display: none;
+        top: 84px;
       }
 
       .yb {
-        flex-shrink: 0;
-        border-right: none;
-        padding: 7px 14px;
-        border: 1px solid var(--b2);
-        font-size: 11px;
-        font-family: 'DM Mono', monospace;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        background: transparent;
-        color: var(--mu);
-      }
-
-      .yb:hover {
-        color: var(--t1);
-        border-color: var(--b2);
-        background: var(--card);
-      }
-
-      .yb.active {
-        border-color: var(--gold);
-        background: var(--gold);
-        color: var(--bg);
-        font-weight: 600;
-      }
-
-      .yb::after {
-        display: none;
+        width: 100%;
+        font-size: 13px;
+        padding: 8px 6px 8px 0;
       }
 
       .tl-content {
-        padding-left: 0;
-        border-left: none;
+        padding-left: 18px;
       }
 
       .life-stats {
@@ -752,7 +712,7 @@ const getYearSubtitle = (year: string): string => {
     }
   </style>
 
-  <script client:load>
+  <script>
 
     // Year navigation
     function setupYearNavigation() {
