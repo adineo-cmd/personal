@@ -1,22 +1,22 @@
 // src/data/content.js - All portfolio content
 
 export const personalInfo = {
-  name: 'zenithal-409',
+  name: 'Zenithal',
   username: 'zenithal-409',
-  title: 'Fullstack Engineer — open knowledge tools, reproducible research',
-  description: 'A personal site for documentary of life, projects, and random thoughts.',
+  title: 'Fullstack engineer · builder of open knowledge tools · lifelong learner',
+  description: 'I’m Aditya Yadav — by day I build software, by night I’m usually training, reading, or halfway through another anime. This is my little corner of the internet where the projects, photos and thoughts live. Come, wander.',
   socials: [
-    { label: 'GitHub', url: 'https://github.com/zenithal-409' },
-    { label: 'GitHub (alt)', url: 'https://github.com/zenithal-410' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aditya-yadav-cmd/' },
-    { label: 'YouTube', url: 'https://www.youtube.com/@zenithal_409' },
-    { label: 'Instagram', url: 'https://www.instagram.com/zenithal_409' },
-    { label: 'X', url: 'https://x.com/zenithal_409' },
-    { label: 'Reddit', url: 'https://www.reddit.com/user/zenithal_409' },
-    { label: 'Discord', handle: '@zenithal_409' },
-    { label: 'HackerEarth', url: 'https://www.hackerearth.com/@theadityayadav107/' },
-    { label: 'Unstop', url: 'https://unstop.com/u/adityyad40188' },
-    { label: 'Devpost', url: 'https://devpost.com/theadityayadav107' },
+    { label: 'GitHub', url: 'https://github.com/zenithal-409', group: 'other' },
+    { label: 'GitHub (alt)', url: 'https://github.com/zenithal-410', group: 'other' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aditya-yadav-cmd/', group: 'social' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@zenithal_409', group: 'social' },
+    { label: 'Instagram', url: 'https://www.instagram.com/zenithal_409', group: 'social' },
+    { label: 'X', url: 'https://x.com/zenithal_409', group: 'social' },
+    { label: 'Reddit', url: 'https://www.reddit.com/user/zenithal_409', group: 'social' },
+    { label: 'Discord', handle: '@zenithal_409', group: 'social' },
+    { label: 'HackerEarth', url: 'https://www.hackerearth.com/@theadityayadav107/', group: 'other' },
+    { label: 'Unstop', url: 'https://unstop.com/u/adityyad40188', group: 'other' },
+    { label: 'Devpost', url: 'https://devpost.com/theadityayadav107', group: 'other' },
   ],
 };
 

@@ -1,5 +1,46 @@
 export const writings = [
   {
+    date: 'Dec 16, 2026',
+    title: 'Hello, I\'m Zenithal — a little about my days, my builds, and what\'s next',
+    description: 'Who I am, how a normal day looks, what I\'ve been building lately, and where to find me everywhere.',
+    slug: 'hello-from-zenithal',
+    content: `
+<p>Hi! I’m <strong>Aditya Yadav</strong> — most places online you’ll find me as <strong>Zenithal</strong> (<a href="https://github.com/zenithal-409">zenithal-409</a>). I’m a full-stack developer from Kolkata who builds open knowledge tools: browsable atlases, evidence-graded field guides, and reproducible research software. This post is my little introduction — who I am, how my days actually look, what I’ve been making lately, and where to find me out there.</p>
+
+<h2>A typical day</h2>
+<p>I like simple, repeatable days — they leave more energy for the work itself:</p>
+<p>🌅 <strong>Morning:</strong> up around 8:30 AM, warm water, windows open for fresh air and sunlight, phone stays away for the first 20 minutes. Then movement and breathwork to switch the body on.</p>
+<p>💻 <strong>Deep work:</strong> the main building block of the day — about 3 focused hours, aiming for 30+ deep-work hours in a week. That’s where the projects on my GitHub come from.</p>
+<p>🥋 <strong>Training:</strong> roughly 45 minutes — calisthenics, martial-arts fundamentals and mobility, the same systems documented in the <a href="https://zenithal-409.github.io/personal/hometraining/">home training</a> section here. Plus the boring stuff that actually matters: ~8,500 steps, 3 litres of water, and sleep by about 10:30 PM.</p>
+<p>🌙 <strong>Evening:</strong> books, anime, manhwa and manga — tracked in my <a href="https://zenithal-409.github.io/personal/library/">library</a> (yes, it’s a bit excessive: 20,000+ titles) — and a little time with family.</p>
+
+<h2>What I’ve been building lately</h2>
+<p>It’s been a busy few weeks. The <a href="https://zenithal-409.github.io/personal/library/">library</a> grew from my phone’s open Chrome tabs into a full tracker with genre charts and ratings. The photos section now has real shots from my phone — St. Paul’s Cathedral, Durga Puja with family, our street lit up at night. I rebranded across GitHub to <strong>zenithal-409</strong> (second account: zenithal-410), rebuilt the explore/archive so cards open full pages directly, and set up a small private automation that lets me post to my socials a few times a month when I have something worth sharing.</p>
+<p>On the research side, <a href="https://github.com/zenithal-409/open-device">open-device</a> (firmware and blob research for phones, TVs and SBCs) and <a href="https://github.com/zenithal-409/open-research-lab">open-research-lab</a> (maths and public-data research with reproducible scripts) have been keeping me busy.</p>
+
+<h2>Into January</h2>
+<p>Going into January my focus is consistency over intensity: keep the training streak, protect the morning deep-work block, finish the year’s reading challenge strong, ship the next project in the queue — and actually post about it. Two or three honest posts a month, that’s the plan.</p>
+
+<h2>Find me everywhere</h2>
+<p>I’m <strong>@zenithal_409</strong> on most platforms:</p>
+<ul>
+<li>🎬 YouTube — <a href="https://www.youtube.com/@zenithal_409">youtube.com/@zenithal_409</a></li>
+<li>📸 Instagram — <a href="https://www.instagram.com/zenithal_409">instagram.com/zenithal_409</a></li>
+<li>🐦 X — <a href="https://x.com/zenithal_409">x.com/zenithal_409</a></li>
+<li>👽 Reddit — <a href="https://www.reddit.com/user/zenithal_409">reddit.com/u/zenithal_409</a></li>
+<li>💬 Discord — @zenithal_409</li>
+<li>💼 LinkedIn — <a href="https://www.linkedin.com/in/aditya-yadav-cmd/">linkedin.com/in/aditya-yadav-cmd</a></li>
+<li>🐙 GitHub — <a href="https://github.com/zenithal-409">github.com/zenithal-409</a> (main, <a href="https://github.com/zenithal-410">zenithal-410</a> is my second account)</li>
+<li>🧠 HackerEarth — <a href="https://www.hackerearth.com/@theadityayadav107/">hackerearth.com/@theadityayadav107</a></li>
+<li>🏆 Unstop — <a href="https://unstop.com/u/adityyad40188">unstop.com/u/adityyad40188</a></li>
+<li>🚀 Devpost — <a href="https://devpost.com/theadityayadav107">devpost.com/theadityayadav107</a></li>
+</ul>
+<p>Thanks for stopping by. If something here is useful to you, that’s the whole point.</p>
+<p>— Aditya (Zenithal)</p>
+`
+  },
+
+  {
     date: 'Jan 26, 2026',
     title: '100 Life Challenges',
     description: 'A quiet list of things I want to live, not prove.',
