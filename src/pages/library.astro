@@ -9,10 +9,11 @@ const mangaOf = (origin) => (media.manga ?? []).filter((item) => item.origin ===
 const shelfOf = (key, tone, items) => ({ key, tone, items });
 const shelves = [
   shelfOf('book', '#3c3836', [
-    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null, cover: media.existingBookCovers?.[b.title]?.cover ?? null, genres: media.existingBookCovers?.[b.title]?.genres ?? [] })),
+    ...books.map((b) => ({ ...b, pages: media.existingBookCovers?.[b.title]?.pages ?? null, cover: media.existingBookCovers?.[b.title]?.cover ?? null, genres: media.existingBookCovers?.[b.title]?.genres ?? [], score: media.existingBookCovers?.[b.title]?.score ?? null })),
     ...(media.historyBooks ?? []),
   ]),
   shelfOf('anime', '#2f4d4f', media.anime ?? []),
+  shelfOf('cartoon', '#5c4a2f', media.cartoons ?? []),
   shelfOf('manhwa', '#502e45', mangaOf('manhwa')),
   shelfOf('manga', '#2c3e55', mangaOf('manga')),
   shelfOf('manhua', '#552f22', mangaOf('manhua')),
@@ -27,6 +28,7 @@ const shelfTone = Object.fromEntries(shelves.map((s) => [s.key, s.tone]));
 const types = [
   { key: 'book', label: 'Books' },
   { key: 'anime', label: 'Anime' },
+  { key: 'cartoon', label: 'Cartoons' },
   { key: 'manhwa', label: 'Manhwa' },
   { key: 'manga', label: 'Manga' },
   { key: 'manhua', label: 'Manhua' },
@@ -42,6 +44,7 @@ const STATUS_DOTS = { reading: '●', finished: '✓', planned: '+' };
 const STATUS_LABELS = {
   book: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
   anime: { reading: 'Watching', finished: 'Watched', planned: 'Planned' },
+  cartoon: { reading: 'Watching', finished: 'Watched', planned: 'Planned' },
   manhwa: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
   manga: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
   manhua: { reading: 'Reading', finished: 'Finished', planned: 'Planned' },
@@ -69,20 +72,20 @@ const fmtMins = (mins) => {
   return h > 0 ? `${h}h ${m ? `${m}m` : ''}`.trim() : `${m}m`;
 };
 
-// The italic line under a title: who wrote it, or how far in I am
+// The italic line under a title: who wrote it, how far in I am, and the rating after the name
 const subtitleOf = (type, item) => {
-  if (type === 'book') return [item.author, item.year].filter((v) => v != null).join(' · ');
-  if (type === 'anime') return [item.format === 'MOVIE' ? 'Movie' : item.episodes ? `${item.episodes} eps` : null, item.year].filter(Boolean).join(' · ');
-  if (type === 'manhwa' || type === 'manga' || type === 'manhua') {
-    return item.status === 'reading' && item.chapter
+  let base = '';
+  if (type === 'book') base = [item.author, item.year].filter((v) => v != null).join(' · ');
+  else if (type === 'anime') base = [item.format === 'MOVIE' ? 'Movie' : item.episodes ? `${item.episodes} eps` : null, item.year].filter(Boolean).join(' · ');
+  else if (type === 'manhwa' || type === 'manga' || type === 'manhua') {
+    base = item.status === 'reading' && item.chapter
       ? `Ch. ${item.chapter}${item.totalChapters ? ` of ${item.totalChapters}` : ''}`
       : [item.year, item.totalChapters ? `${item.totalChapters} ch` : null].filter(Boolean).join(' · ');
-  }
-  if (type === 'movie') return [item.year, fmtMins(item.runtime)].filter(Boolean).join(' · ');
-  if (type === 'series') return [item.year].filter(Boolean).join(' · ');
-  if (type === 'documentary') return [item.year, item.runtime >= 70 ? fmtMins(item.runtime) : null].filter(Boolean).join(' · ');
-  if (type === 'game') return [item.year, item.genres?.[0]].filter(Boolean).join(' · ') || 'Game';
-  return '';
+  } else if (type === 'movie') base = [item.year, fmtMins(item.runtime)].filter(Boolean).join(' · ');
+  else if (type === 'series' || type === 'cartoon') base = [item.year].filter(Boolean).join(' · ');
+  else if (type === 'documentary') base = [item.year, item.runtime >= 70 ? fmtMins(item.runtime) : null].filter(Boolean).join(' · ');
+  else if (type === 'game') base = [item.year, item.genres?.[0]].filter(Boolean).join(' · ') || 'Game';
+  return item.score != null ? `${base ? `${base} · ` : ''}★${item.score}` : base;
 };
 
 // Every shelf in one list: in progress first, then finished, then planned.
@@ -171,7 +174,7 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
             <span class="text-[#fbf1c7]">Lib</span><span class="text-[#8ec07c] italic">rary</span>
           </h1>
           <p class="text-[#a89984] text-base max-w-2xl">
-            Books, manhwa, manga, manhua, anime, films, webseries, documentaries and games I'm reading, watching and have queued up.
+            Books, manhwa, manga, manhua, anime, cartoons, films, webseries, documentaries and games I'm reading, watching and have queued up.
           </p>
         </header>
 
@@ -285,6 +288,19 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
               class="bg-[#282828] border border-[#3c3836] text-[#ebdbb2] text-xs px-3 py-2 rounded-sm focus:outline-none focus:border-[#8ec07c]/50 max-w-full"
               aria-label="Filter by genre"
             />
+            <span class="text-[10px] text-[#928374] tracking-wider uppercase ml-2">Min Rating</span>
+            <select
+              id="rating-select"
+              class="bg-[#282828] border border-[#3c3836] text-[#ebdbb2] text-xs px-3 py-2 rounded-sm focus:outline-none focus:border-[#8ec07c]/50"
+              aria-label="Filter by minimum rating"
+            >
+              <option value="0">All ratings</option>
+              <option value="6">★ 6+</option>
+              <option value="7">★ 7+</option>
+              <option value="8">★ 8+</option>
+              <option value="8.5">★ 8.5+</option>
+              <option value="9">★ 9+</option>
+            </select>
             <span id="genre-hint" class="text-[11px] text-[#928374] italic"></span>
           </div>
         </div>
@@ -297,6 +313,7 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
               data-type={item.type}
               data-status={item.status}
               data-genres={(item.genres ?? []).map((g) => g.toLowerCase()).join(' ')}
+              data-score={item.score ?? ''}
               data-search={[item.title, item.author, item.subtitle, ...(item.alt ?? []), ...(item.genres ?? [])].filter(Boolean).join(' ').toLowerCase()}
             >
               {/* Cover: the real one over a coloured spine, which is what stays if the image ever fails */}
@@ -328,11 +345,6 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
                 <span class={`absolute bottom-1.5 left-1.5 z-20 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider rounded-sm text-[#1d2021] ${statusColors[item.status].bg}`}>
                   {statusLabelOf(item.type, item.status)}
                 </span>
-                {item.score != null && (
-                  <span class="absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 text-[9px] font-mono rounded-sm bg-black/60 text-[#fe8019]" title="Score">
-                    ★{item.score}
-                  </span>
-                )}
               </div>
               
               {/* Item Info */}
@@ -404,7 +416,7 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
         <!-- Footer -->
         <footer class="border-t border-[#3c3836] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#928374] font-mono">
           <span>~/library — reading log</span>
-          <span>anime · manhwa · manga · manhua · movies · webseries · documentaries · games · books</span>
+          <span>anime · cartoons · manhwa · manga · manhua · movies · webseries · documentaries · games · books</span>
         </footer>
 
       </div>
@@ -416,9 +428,13 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
   // Elements
   const searchInput = document.getElementById('search-input');
   const itemCards = document.querySelectorAll('.library-card');
-  const shelfButtons = document.querySelectorAll('[data-type]');
+  // Only the shelf BUTTONS: cards carry data-type too, and selecting them would reset the filters on every poster click
+  const shelfButtons = document.querySelectorAll('button[data-type]');
   const statusGroups = document.querySelectorAll('.status-group');
   const genreSelect = document.getElementById('genre-select');
+  const ratingSelect = document.getElementById('rating-select');
+  const grid = document.getElementById('item-grid');
+  const initialIndex = new Map([...itemCards].map((card, i) => [card, i]));
   const genreHint = document.getElementById('genre-hint');
   const noItemsMsg = document.getElementById('no-items-message');
 
@@ -429,6 +445,10 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
   let currentType = shelfKeys.includes(urlParams.get('type')) ? urlParams.get('type') : shelfKeys[0];
   let currentFilter = FILTER_ALIASES[urlParams.get('filter')] ?? 'all';
   let currentGenre = (urlParams.get('genre') || 'all').toLowerCase();
+  const RATING_VALUES = [0, 6, 7, 8, 8.5, 9];
+  const parsedRating = parseFloat(urlParams.get('rating'));
+  let currentMinRating = RATING_VALUES.includes(parsedRating) ? parsedRating : 0;
+  if (ratingSelect) ratingSelect.value = String(currentMinRating);
 
   // Genre dropdown follows the shelf: rebuilding it drops a genre the shelf doesn't have
   function buildGenreOptions() {
@@ -475,27 +495,38 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
     params.set('type', currentType);
     if (currentFilter !== 'all') params.set('filter', currentFilter);
     if (currentGenre !== 'all') params.set('genre', currentGenre);
+    if (currentMinRating > 0) params.set('rating', String(currentMinRating));
     window.history.pushState({}, '', `?${params.toString()}`);
   }
 
-  // Core filtering function
+  // Core filtering function. With a genre (or a rating floor) picked, cards order by rating, high to low.
   function applyFilters() {
     const query = searchInput.value.toLowerCase();
-    let visibleCount = 0;
+    const visible = [];
 
     itemCards.forEach((card) => {
       const matchesSearch = (card.dataset.search || '').includes(query);
       const matchesType = card.dataset.type === currentType;
       const matchesFilter = currentFilter === 'all' || card.dataset.status === currentFilter;
       const matchesGenre = currentGenre === 'all' || (card.dataset.genres || '').split(' ').includes(currentGenre);
+      const score = parseFloat(card.dataset.score);
+      const matchesRating = currentMinRating === 0 || (!Number.isNaN(score) && score >= currentMinRating);
 
-      const isVisible = matchesSearch && matchesType && matchesFilter && matchesGenre;
+      const isVisible = matchesSearch && matchesType && matchesFilter && matchesGenre && matchesRating;
       card.style.display = isVisible ? '' : 'none';
-      if (isVisible) visibleCount++;
+      if (isVisible) visible.push(card);
     });
 
-    if (noItemsMsg) noItemsMsg.classList.toggle('hidden', visibleCount > 0);
-    if (genreHint) genreHint.textContent = `${visibleCount} shown`;
+    const byRating = currentGenre !== 'all' || currentMinRating > 0;
+    const scoreOf = (card) => parseFloat(card.dataset.score) || -1;
+    visible.sort(byRating
+      ? (a, b) => scoreOf(b) - scoreOf(a) || initialIndex.get(a) - initialIndex.get(b)
+      : (a, b) => initialIndex.get(a) - initialIndex.get(b));
+    visible.forEach((card) => grid.appendChild(card));
+    if (noItemsMsg) grid.appendChild(noItemsMsg);
+
+    if (noItemsMsg) noItemsMsg.classList.toggle('hidden', visible.length > 0);
+    if (genreHint) genreHint.textContent = `${visible.length} shown`;
   }
 
   buildGenreOptions();
@@ -508,6 +539,8 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
       currentType = btn.dataset.type;
       currentFilter = 'all';
       currentGenre = 'all';
+      currentMinRating = 0;
+      if (ratingSelect) ratingSelect.value = '0';
       buildGenreOptions();
       paintButtons();
       pushUrl();
@@ -529,6 +562,12 @@ const srcsetOf = (cover) => (cover.includes('/cover/large/') ? `${cover.replace(
 
   genreSelect?.addEventListener('change', () => {
     currentGenre = genreSelect.value;
+    pushUrl();
+    applyFilters();
+  });
+
+  ratingSelect?.addEventListener('change', () => {
+    currentMinRating = parseFloat(ratingSelect.value) || 0;
     pushUrl();
     applyFilters();
   });
