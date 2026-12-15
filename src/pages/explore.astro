@@ -197,13 +197,6 @@ const root = import.meta.env.BASE_URL.replace(/\/+$/, '') || '';
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
-            <a
-              id="viewerOpen"
-              href="#"
-              class="hidden sm:flex items-center gap-1.5 ml-1 px-2.5 h-8 border border-[#3c3836] text-[11px] font-mono text-[#a89984] hover:text-[#8ec07c] hover:border-[#8ec07c]/50 transition-colors"
-            >
-              full page ↗
-            </a>
           </div>
         </header>
 
@@ -324,7 +317,6 @@ const root = import.meta.env.BASE_URL.replace(/\/+$/, '') || '';
   const viewerBody = document.getElementById('viewerBody');
   const viewerTitle = document.getElementById('viewerTitle');
   const viewerIndex = document.getElementById('viewerIndex');
-  const viewerOpen = document.getElementById('viewerOpen') as HTMLAnchorElement | null;
   const viewerFill = document.getElementById('viewerFill');
   const closeButton = document.getElementById('viewerClose');
   const prevButton = document.getElementById('viewerPrev');
@@ -421,7 +413,6 @@ const root = import.meta.env.BASE_URL.replace(/\/+$/, '') || '';
       const total = cards.length;
       if (viewerIndex) viewerIndex.textContent = `${pad(idx + 1)} / ${pad(total)}`;
       if (viewerTitle) viewerTitle.textContent = card.dataset.title ?? '';
-      if (viewerOpen) viewerOpen.href = `${base}/${card.dataset.path}/`;
       loadSection(card.dataset.path ?? '', viewerBody);
     }
     if (lastFocus === null) lastFocus = document.activeElement as HTMLElement | null;
