@@ -1,5 +1,6 @@
 ---
 import { personalInfo } from '../data/content.js';
+import SocialLinks from './SocialLinks.astro';
 ---
 
 <section
@@ -26,6 +27,8 @@ import { personalInfo } from '../data/content.js';
     <p class="text-base text-[#928374] mb-8 max-w-3xl mx-auto leading-relaxed">
       {personalInfo.description}
     </p>
+
+    <SocialLinks />
   </div>
 </section>
 

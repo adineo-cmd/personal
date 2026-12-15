@@ -9,7 +9,7 @@
 
 [![Stars](https://img.shields.io/github/stars/adineo-cmd/personal?style=flat&logo=github&label=stars)](https://github.com/adineo-cmd/personal/stargazers) [![Last commit](https://img.shields.io/github/last-commit/adineo-cmd/personal?style=flat)](https://github.com/adineo-cmd/personal/commits)
 
-[Live site](https://adineo-cmd.github.io/personal/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Features](#features)
+[Live site](https://adineo-cmd.github.io/personal/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Features](#features) · [Follow me](#follow-me) · [Social automation](#social-automation)
 
 </div>
 
@@ -26,9 +26,12 @@ Two build targets ship the same site: GitHub Pages and Neocities.
 | | Feature | What it does |
 | --- | --- | --- |
 | ✍️ | **Writings and notes** | Long-form pieces and shorter field notes in Markdown. |
+| 📚 | **Library** | 20,000+ tracked books, anime, manhwa/manga/manhua, movies, webseries, documentaries, cartoons and games — per-shelf statuses (Reading/Watching/Playing…), a genre dropdown with Top-150-per-genre charts, a Min-Rating filter, and real poster covers hotlinked from their source CDNs. |
+| 🧭 | **Explore (archive)** | Body / Mind / Tools / Roots section cards that open the full page directly. |
 | 🥋 | **Training library** | Martial arts, mobility, exercise and home-training references. |
 | 🧠 | **Mind** | Mental models and the OmniMind reference set. |
-| 🖼️ | **Life archive** | Photos, gear, a family tree, 100 goals and a timeline. |
+| 🖼️ | **Life archive** | Real photos from the phone camera roll, gear, a family tree with connection lines, 100 goals and a timeline with a sticky year rail. |
+| 🛠️ | **Projects** | Synced with the GitHub account — every public repo, with live-site links where they exist. |
 
 ## How it works
 
@@ -79,16 +82,40 @@ public/          images, fonts, robots variants
 scripts/         GitHub Pages path fixer
 ```
 
+## Follow me
+
+- **GitHub** — [adineo-cmd](https://github.com/adineo-cmd) (main) · [adineo-cmd2](https://github.com/adineo-cmd2) (alt)
+- **LinkedIn** — [aditya-yadav-cmd](https://www.linkedin.com/in/aditya-yadav-cmd/)
+- **HackerEarth** — [theadityayadav107](https://www.hackerearth.com/@theadityayadav107/)
+- **Unstop** — [adityyad40188](https://unstop.com/u/adityyad40188)
+- **Devpost** — [theadityayadav107](https://devpost.com/theadityayadav107)
+- **Personal site** — [GitHub Pages](https://adineo-cmd.github.io/personal/) · [Neocities mirror](https://adineo.neocities.org/)
+
+The same links live in the home-page hero and footer (`src/components/SocialLinks.astro`,
+driven by `personalInfo.socials` in `src/data/content.js`).
+
+## Social automation
+
+[`scripts/social-post/`](scripts/social-post/) posts to **Discord, Reddit, X,
+YouTube and Instagram** — built for the way I actually post (2–3 times a
+month, on demand):
+
+```bash
+cp scripts/social-post/.env.example scripts/social-post/.env   # fill in keys (gitignored)
+node scripts/social-post/post.mjs --dry-run --platform all --title "…" --text "…"
+node scripts/social-post/post.mjs --platform discord,x --text "Shipped a thing"
+```
+
+- The OpenCode command [`.opencode/command/social-post.md`](.opencode/command/social-post.md)
+  turns “post this to Discord and X” into: preview payloads → confirm → post → report links.
+- The manual GitHub Actions workflow [`.github/workflows/social-post.yml`](.github/workflows/social-post.yml)
+  runs the same script from repository secrets.
+- Setup per platform (webhooks, OAuth tokens, Graph API) is documented in
+  [`scripts/social-post/README.md`](scripts/social-post/README.md).
+
 ## Deployment
 
-Every push to `main` builds the site and deploys it to GitHub Pages
-through `.github/workflows/deploy.yml`:
-
-**https://adineo-cmd.github.io/personal/**
-
-## Deployment
-
-Two workflows deploy the same codebase:
+Every push to `main` builds the site and deploys it to both hosts:
 
 - `.github/workflows/deploy-github-pages.yml` → https://adineo-cmd.github.io/personal/
-- `.github/workflows/neocities.yml` → the Neocities mirror
+- `.github/workflows/neocities.yml` → the Neocities mirror (https://adineo.neocities.org/)

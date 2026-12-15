@@ -1,8 +1,12 @@
 ---
 import { personalInfo } from '../data/content.js';
+import SocialLinks from './SocialLinks.astro';
 ---
 
 <footer class="border-t border-[#3c3836] py-8 px-6 text-center">
+  <div class="mb-4">
+    <SocialLinks />
+  </div>
   <p class="text-[#928374] text-xs">
     © 2026 {personalInfo.username}. All rights reserved.
   </p>

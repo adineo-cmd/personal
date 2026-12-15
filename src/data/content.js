@@ -3,8 +3,16 @@
 export const personalInfo = {
   name: 'Adineo',
   username: 'adineo-cmd',
-  title: '',
+  title: 'Fullstack Engineer — open knowledge tools, reproducible research',
   description: 'A personal site for documentary of life, projects, and random thoughts.',
+  socials: [
+    { label: 'GitHub', url: 'https://github.com/adineo-cmd' },
+    { label: 'GitHub (alt)', url: 'https://github.com/adineo-cmd2' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aditya-yadav-cmd/' },
+    { label: 'HackerEarth', url: 'https://www.hackerearth.com/@theadityayadav107/' },
+    { label: 'Unstop', url: 'https://unstop.com/u/adityyad40188' },
+    { label: 'Devpost', url: 'https://devpost.com/theadityayadav107' },
+  ],
 };
 
 export const aboutText = `

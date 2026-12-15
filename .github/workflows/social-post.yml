@@ -1,0 +1,63 @@
+name: Social Post (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Platforms, comma-separated (discord,reddit,x,instagram). YouTube video upload needs a file — use the local script for that."
+        required: true
+        default: "discord"
+      text:
+        description: "Post text / caption"
+        required: true
+      title:
+        description: "Title (Reddit)"
+        required: false
+        default: ""
+      media_url:
+        description: "Public image/video URL (Instagram requires this)"
+        required: false
+        default: ""
+      link_url:
+        description: "Link URL (Reddit link posts)"
+        required: false
+        default: ""
+      subreddit:
+        description: "Subreddit without r/ (Reddit only)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (print payloads, post nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}
+      REDDIT_PASSWORD: ${{ secrets.REDDIT_PASSWORD }}
+      REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+      X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post
+        run: |
+          args=(--platform "${{ inputs.platform }}" --text "${{ inputs.text }}")
+          [ -n "${{ inputs.title }}" ] && args+=(--title "${{ inputs.title }}")
+          [ -n "${{ inputs.media_url }}" ] && args+=(--media-url "${{ inputs.media_url }}")
+          [ -n "${{ inputs.link_url }}" ] && args+=(--link-url "${{ inputs.link_url }}")
+          [ -n "${{ inputs.subreddit }}" ] && args+=(--subreddit "${{ inputs.subreddit }}")
+          [ "${{ inputs.dry_run }}" = "true" ] && args+=(--dry-run)
+          node scripts/social-post/post.mjs "${args[@]}"
