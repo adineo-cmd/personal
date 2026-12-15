@@ -11,15 +11,24 @@ const socials = personalInfo.socials ?? [];
 {socials.length > 0 && (
   <nav aria-label="Social media" class={`flex flex-wrap gap-2 ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
     {socials.map((s) => (
-      <a
-        href={s.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={`Follow on ${s.label}`}
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#3c3836] bg-[#282828]/60 text-[11px] font-mono tracking-[0.08em] uppercase text-[#a89984] hover:text-[#8ec07c] hover:border-[#8ec07c]/50 transition-colors"
-      >
-        {s.label} <span aria-hidden="true">↗</span>
-      </a>
+      s.url ? (
+        <a
+          href={s.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Follow on ${s.label}`}
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#3c3836] bg-[#282828]/60 text-[11px] font-mono tracking-[0.08em] uppercase text-[#a89984] hover:text-[#8ec07c] hover:border-[#8ec07c]/50 transition-colors"
+        >
+          {s.label} <span aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <span
+          title={`${s.label}: ${s.handle ?? ''}`}
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#3c3836] bg-[#282828]/60 text-[11px] font-mono tracking-[0.08em] uppercase text-[#a89984]"
+        >
+          {s.label} {s.handle}
+        </span>
+      )
     ))}
   </nav>
 )}

@@ -4,12 +4,12 @@
 
 **A personal site that is also a working reference library.**
 
-[![Live site](https://img.shields.io/badge/live-site-2ea44f?logo=githubpages&logoColor=white)](https://adineo-cmd.github.io/personal/)
+[![Live site](https://img.shields.io/badge/live-site-2ea44f?logo=githubpages&logoColor=white)](https://zenithal-409.github.io/personal/)
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/Actions-2088FF?logo=githubactions&logoColor=white)
 
-[![Stars](https://img.shields.io/github/stars/adineo-cmd/personal?style=flat&logo=github&label=stars)](https://github.com/adineo-cmd/personal/stargazers) [![Last commit](https://img.shields.io/github/last-commit/adineo-cmd/personal?style=flat)](https://github.com/adineo-cmd/personal/commits)
+[![Stars](https://img.shields.io/github/stars/zenithal-409/personal?style=flat&logo=github&label=stars)](https://github.com/zenithal-409/personal/stargazers) [![Last commit](https://img.shields.io/github/last-commit/zenithal-409/personal?style=flat)](https://github.com/zenithal-409/personal/commits)
 
-[Live site](https://adineo-cmd.github.io/personal/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Features](#features) · [Follow me](#follow-me) · [Social automation](#social-automation)
+[Live site](https://zenithal-409.github.io/personal/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Features](#features) · [Follow me](#follow-me) · [Social automation](#social-automation)
 
 </div>
 
@@ -84,12 +84,17 @@ scripts/         GitHub Pages path fixer
 
 ## Follow me
 
-- **GitHub** — [adineo-cmd](https://github.com/adineo-cmd) (main) · [adineo-cmd2](https://github.com/adineo-cmd2) (alt)
+- **GitHub** — [zenithal-409](https://github.com/zenithal-409) (main) · [zenithal-410](https://github.com/zenithal-410) (alt)
 - **LinkedIn** — [aditya-yadav-cmd](https://www.linkedin.com/in/aditya-yadav-cmd/)
+- **YouTube** — [@zenithal_409](https://www.youtube.com/@zenithal_409)
+- **Instagram** — [@zenithal_409](https://www.instagram.com/zenithal_409)
+- **X** — [@zenithal_409](https://x.com/zenithal_409)
+- **Reddit** — [u/zenithal_409](https://www.reddit.com/user/zenithal_409)
+- **Discord** — @zenithal_409
 - **HackerEarth** — [theadityayadav107](https://www.hackerearth.com/@theadityayadav107/)
 - **Unstop** — [adityyad40188](https://unstop.com/u/adityyad40188)
 - **Devpost** — [theadityayadav107](https://devpost.com/theadityayadav107)
-- **Personal site** — [GitHub Pages](https://adineo-cmd.github.io/personal/) · [Neocities mirror](https://adineo.neocities.org/)
+- **Personal site** — [GitHub Pages](https://zenithal-409.github.io/personal/) · [Neocities mirror](https://adineo.neocities.org/)
 
 The same links live in the home-page hero and footer (`src/components/SocialLinks.astro`,
 driven by `personalInfo.socials` in `src/data/content.js`).
@@ -117,5 +122,5 @@ node scripts/social-post/post.mjs --platform discord,x --text "Shipped a thing"
 
 Every push to `main` builds the site and deploys it to both hosts:
 
-- `.github/workflows/deploy-github-pages.yml` → https://adineo-cmd.github.io/personal/
+- `.github/workflows/deploy-github-pages.yml` → https://zenithal-409.github.io/personal/
 - `.github/workflows/neocities.yml` → the Neocities mirror (https://adineo.neocities.org/)

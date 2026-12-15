@@ -5,6 +5,8 @@ telling the OpenCode agent — see `.opencode/command/social-post.md`).
 Designed for ~2–3 manual posts a month: you bring the text/media, the script
 delivers it to whichever platforms have credentials configured.
 
+Accounts: **@zenithal_409** on YouTube, Instagram, X, Reddit and Discord.
+
 ## Quick start
 
 ```bash
@@ -13,7 +15,7 @@ cp scripts/social-post/.env.example scripts/social-post/.env   # fill in your ke
 node scripts/social-post/post.mjs --dry-run --platform all --title "Hello" --text "First post" --media-url https://example.com/pic.jpg
 
 # post for real:
-node scripts/social-post/post.mjs --platform discord,x --text "Shipped a thing: https://adineo-cmd.github.io/personal/"
+node scripts/social-post/post.mjs --platform discord,x --text "Shipped a thing: https://zenithal-409.github.io/personal/"
 node scripts/social-post/post.mjs --platform youtube --file ./reel.mp4 --title "My reel" --description "…" --privacy unlisted
 node scripts/social-post/post.mjs --platform reddit --subreddit test --title "…" --link-url https://…
 node scripts/social-post/post.mjs --platform instagram --media-url https://…/pic.jpg --text "Caption #hashtag"

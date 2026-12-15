@@ -25,7 +25,7 @@ Date: 2026-11-15
 
 ### Unified navigation
 
-- `src/components/Navigation.astro` (fixed top bar, home): `~/adineo` wordmark; home/about/explore links with animated underline driven by the existing scroll-spy; explore ▾ flyout with all 19 sections grouped into create/learn/body/mind/tools/roots shelves; 2px scroll-progress line; `scrolled` state; grouped mobile menu.
+- `src/components/Navigation.astro` (fixed top bar, home): `~/zenithal-409` wordmark; home/about/explore links with animated underline driven by the existing scroll-spy; explore ▾ flyout with all 19 sections grouped into create/learn/body/mind/tools/roots shelves; 2px scroll-progress line; `scrolled` state; grouped mobile menu.
 - `src/components/PageNavigation.astro` (subpage strip, same `currentPage` prop): breadcrumb `~ / explore / section` (explore crumb only for archive sections); `sections ▾` grouped dropdown replacing the emoji "more ▾"; grouped mobile sidebar; keyboard/click-outside/ESC handling; `anatomy` added to the index.
 
 ## Constraints honored

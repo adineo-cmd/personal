@@ -11,23 +11,48 @@ export const linksData = {
         },
         {
           name: "Portfolio Website",
-          url: "https://adineo-cmd.github.io",
+          url: "https://zenithal-409.github.io",
           description: "My main portfolio website"
         },
         {
           name: "GitHub",
-          url: "https://github.com/adineo-cmd",
+          url: "https://github.com/zenithal-409",
           description: "My code repositories and open source contributions"
         },
         {
           name: "GitHub",
-          url: "https://github.com/adineo-cmd2",
+          url: "https://github.com/zenithal-410",
           description: "My second code repository for practice and side projects"
         },
         {
           name: "LinkedIn",
           url: "https://linkedin.com/in/aditya-yadav-cmd",
           description: "Professional profile and networking"
+        },
+        {
+          name: "YouTube",
+          url: "https://www.youtube.com/@zenithal_409",
+          description: "My videos and reels — @zenithal_409"
+        },
+        {
+          name: "Instagram",
+          url: "https://www.instagram.com/zenithal_409",
+          description: "Photos and reels — @zenithal_409"
+        },
+        {
+          name: "X (Twitter)",
+          url: "https://x.com/zenithal_409",
+          description: "Short posts and build logs — @zenithal_409"
+        },
+        {
+          name: "Reddit",
+          url: "https://www.reddit.com/user/zenithal_409",
+          description: "Posts and discussions — u/zenithal_409"
+        },
+        {
+          name: "Discord",
+          url: "https://discord.com/",
+          description: "Find me on Discord as @zenithal_409"
         }
       ]
     },

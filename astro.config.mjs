@@ -7,7 +7,7 @@ const isGitHubPages = deployTarget === 'github';
 
 const base = isGitHubPages ? '/personal/' : '/';
 const site = isGitHubPages 
-  ? 'https://adineo-cmd.github.io' 
+  ? 'https://zenithal-409.github.io' 
   : 'https://adineo.neocities.org';
 
 export default defineConfig({

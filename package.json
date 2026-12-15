@@ -23,7 +23,7 @@
   "description": "A minimal, reflective, and deeply personal portfolio built with Astro, Tailwind CSS, and a love for clean aesthetics.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adineo-cmd/personal.git"
+    "url": "git+https://github.com/zenithal-409/personal.git"
   },
   "license": "ISC"
 }

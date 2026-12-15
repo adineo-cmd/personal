@@ -1,14 +1,19 @@
 // src/data/content.js - All portfolio content
 
 export const personalInfo = {
-  name: 'Adineo',
-  username: 'adineo-cmd',
+  name: 'zenithal-409',
+  username: 'zenithal-409',
   title: 'Fullstack Engineer — open knowledge tools, reproducible research',
   description: 'A personal site for documentary of life, projects, and random thoughts.',
   socials: [
-    { label: 'GitHub', url: 'https://github.com/adineo-cmd' },
-    { label: 'GitHub (alt)', url: 'https://github.com/adineo-cmd2' },
+    { label: 'GitHub', url: 'https://github.com/zenithal-409' },
+    { label: 'GitHub (alt)', url: 'https://github.com/zenithal-410' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/aditya-yadav-cmd/' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@zenithal_409' },
+    { label: 'Instagram', url: 'https://www.instagram.com/zenithal_409' },
+    { label: 'X', url: 'https://x.com/zenithal_409' },
+    { label: 'Reddit', url: 'https://www.reddit.com/user/zenithal_409' },
+    { label: 'Discord', handle: '@zenithal_409' },
     { label: 'HackerEarth', url: 'https://www.hackerearth.com/@theadityayadav107/' },
     { label: 'Unstop', url: 'https://unstop.com/u/adityyad40188' },
     { label: 'Devpost', url: 'https://devpost.com/theadityayadav107' },
@@ -16,7 +21,7 @@ export const personalInfo = {
 };
 
 export const aboutText = `
-:) Hi, I’m aditya aka adineo. I love to explore whatever I like, and currently busy working on some projects.
+:) Hi, I’m aditya aka zenithal-409. I love to explore whatever I like, and currently busy working on some projects.
 
 Most of my days revolve around linux, side projects, workouts or exploring internet.
 
@@ -34,15 +39,15 @@ export const skills = {
   'Tools': ['Git', 'GitHub', 'Vim', 'Linux', 'Ubuntu', 'Windows', 'VS Code']
 };
 
-// Synced with public repos on github.com/adineo-cmd and github.com/adineo-cmd2
+// Synced with public repos on github.com/zenithal-409 and github.com/zenithal-410
 export const projects = [
 {
     title: 'Interactive Science',
     description: 'Interactive science learning atlas — physics, chemistry, biology, and math on one Astro engine with in-browser search.',
     tags: ['Astro', 'Python', 'Education'],
     categories: ['knowledge', 'education'],
-    githubUrl: 'https://github.com/adineo-cmd/interactive-science',
-    liveUrl: 'https://adineo-cmd.github.io/interactive-science/',
+    githubUrl: 'https://github.com/zenithal-409/interactive-science',
+    liveUrl: 'https://zenithal-409.github.io/interactive-science/',
     featured: true
   },
 {
@@ -50,8 +55,8 @@ export const projects = [
     description: 'A human-curated map of the web — eleven directory sources, one tab each, never mixed. Astro.',
     tags: ['Astro', 'Python', 'Curation'],
     categories: ['knowledge', 'web'],
-    githubUrl: 'https://github.com/adineo-cmd/HumanWeb',
-    liveUrl: 'https://adineo-cmd.github.io/HumanWeb/',
+    githubUrl: 'https://github.com/zenithal-409/HumanWeb',
+    liveUrl: 'https://zenithal-409.github.io/HumanWeb/',
     featured: true
   },
 {
@@ -59,8 +64,8 @@ export const projects = [
     description: 'An evidence-graded field guide to being better in company — 599 workbook findings plus the elite-curriculum chapters. Astro, static.',
     tags: ['Astro', 'TypeScript'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/self-improvement-field-guide',
-    liveUrl: 'https://adineo-cmd.github.io/self-improvement-field-guide/',
+    githubUrl: 'https://github.com/zenithal-409/self-improvement-field-guide',
+    liveUrl: 'https://zenithal-409.github.io/self-improvement-field-guide/',
     featured: false
   },
 {
@@ -68,8 +73,8 @@ export const projects = [
     description: 'An evidence-graded operating manual for one body — 546 graded rows from the Longevity Master Workbook, live calculator, site search. Astro, static.',
     tags: ['Astro', 'TypeScript'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/longevity-protocol',
-    liveUrl: 'https://adineo-cmd.github.io/longevity-protocol/',
+    githubUrl: 'https://github.com/zenithal-409/longevity-protocol',
+    liveUrl: 'https://zenithal-409.github.io/longevity-protocol/',
     featured: false
   },
 {
@@ -77,8 +82,8 @@ export const projects = [
     description: 'Plain-English Indian law guides — refunds, deposits, wages, FIRs, cyber fraud — 30 guides, 15 templates, 88 terms. Astro, static.',
     tags: ['Astro', 'MDX'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/law-simplified',
-    liveUrl: 'https://adineo-cmd.github.io/law-simplified/',
+    githubUrl: 'https://github.com/zenithal-409/law-simplified',
+    liveUrl: 'https://zenithal-409.github.io/law-simplified/',
     featured: false
   },
 {
@@ -86,8 +91,8 @@ export const projects = [
     description: 'Train your brain like a muscle — 41 mental models, 84 exercises, 17 brain regions, 2279-technique database. Static and offline-capable.',
     tags: ['HTML', 'JavaScript', 'Static Site'],
     categories: ['knowledge', 'education'],
-    githubUrl: 'https://github.com/adineo-cmd/mindgym',
-    liveUrl: 'https://adineo-cmd.github.io/mindgym/',
+    githubUrl: 'https://github.com/zenithal-409/mindgym',
+    liveUrl: 'https://zenithal-409.github.io/mindgym/',
     featured: true
   },
 {
@@ -95,8 +100,8 @@ export const projects = [
     description: 'A census of human making: 180 ideas across 12 fields — already built, half-built, not built yet.',
     tags: ['HTML', 'Static Site'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/unbuilt',
-    liveUrl: 'https://adineo-cmd.github.io/unbuilt/',
+    githubUrl: 'https://github.com/zenithal-409/unbuilt',
+    liveUrl: 'https://zenithal-409.github.io/unbuilt/',
     featured: false
   },
 {
@@ -104,8 +109,8 @@ export const projects = [
     description: 'A browsable map of human knowledge — fields, domains and learning paths.',
     tags: ['Astro', 'Svelte', 'JavaScript'],
     categories: ['knowledge', 'education'],
-    githubUrl: 'https://github.com/adineo-cmd/library',
-    liveUrl: 'https://adineo-cmd.github.io/library/',
+    githubUrl: 'https://github.com/zenithal-409/library',
+    liveUrl: 'https://zenithal-409.github.io/library/',
     featured: true
   },
 {
@@ -113,8 +118,8 @@ export const projects = [
     description: 'Step-by-step career roadmaps for non-tech fields.',
     tags: ['Python', 'Roadmaps'],
     categories: ['education', 'web'],
-    githubUrl: 'https://github.com/adineo-cmd/compass',
-    liveUrl: 'https://adineo-cmd.github.io/compass/',
+    githubUrl: 'https://github.com/zenithal-409/compass',
+    liveUrl: 'https://zenithal-409.github.io/compass/',
     featured: false
   },
 {
@@ -122,8 +127,8 @@ export const projects = [
     description: 'Maps the boundary between known and unknown — gap maps and open-question analysis per field. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/unknown-research-engine',
-    liveUrl: 'https://adineo-cmd2.github.io/unknown-research-engine/',
+    githubUrl: 'https://github.com/zenithal-410/unknown-research-engine',
+    liveUrl: 'https://zenithal-410.github.io/unknown-research-engine/',
     featured: true
   },
 {
@@ -131,8 +136,8 @@ export const projects = [
     description: 'Original research in mathematics and public-data science — grid Ramsey minima, uncatalogued-object mining in Gaia DR3, and a discovery engine for open problems, with reproducible scripts.',
     tags: ['Python', 'Mathematics', 'Research'],
     categories: ['knowledge', 'ai'],
-    githubUrl: 'https://github.com/adineo-cmd/open-research-lab',
-    liveUrl: 'https://adineo-cmd.github.io/open-research-lab/',
+    githubUrl: 'https://github.com/zenithal-409/open-research-lab',
+    liveUrl: 'https://zenithal-409.github.io/open-research-lab/',
     featured: false
   },
 {
@@ -140,8 +145,8 @@ export const projects = [
     description: 'AI debate partner that argues any position Socratically — claim profiles, reasoning graphs, follow-up pressure. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/socratic-debate-partner',
-    liveUrl: 'https://adineo-cmd2.github.io/socratic-debate-partner/',
+    githubUrl: 'https://github.com/zenithal-410/socratic-debate-partner',
+    liveUrl: 'https://zenithal-410.github.io/socratic-debate-partner/',
     featured: false
   },
 {
@@ -149,8 +154,8 @@ export const projects = [
     description: 'Runs premortem analyses on plans — failure scenarios, ranked risks, tracked mitigations. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/premortem-engine',
-    liveUrl: 'https://adineo-cmd2.github.io/premortem-engine/',
+    githubUrl: 'https://github.com/zenithal-410/premortem-engine',
+    liveUrl: 'https://zenithal-410.github.io/premortem-engine/',
     featured: false
   },
 {
@@ -158,8 +163,8 @@ export const projects = [
     description: 'Simulates and compares policy outcomes across affected groups. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/policy-simulator',
-    liveUrl: 'https://adineo-cmd2.github.io/policy-simulator/',
+    githubUrl: 'https://github.com/zenithal-410/policy-simulator',
+    liveUrl: 'https://zenithal-410.github.io/policy-simulator/',
     featured: false
   },
 {
@@ -167,8 +172,8 @@ export const projects = [
     description: 'Explores alternate history branches from real divergence points with side-by-side timeline comparison. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/counterfactual-history',
-    liveUrl: 'https://adineo-cmd2.github.io/counterfactual-history/',
+    githubUrl: 'https://github.com/zenithal-410/counterfactual-history',
+    liveUrl: 'https://zenithal-410.github.io/counterfactual-history/',
     featured: false
   },
 {
@@ -176,8 +181,8 @@ export const projects = [
     description: 'Surfaces contradictions across a corpus — claim extraction with evidence spans, ranked conflict pairs. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'NLP'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/contradiction-finder',
-    liveUrl: 'https://adineo-cmd2.github.io/contradiction-finder/',
+    githubUrl: 'https://github.com/zenithal-410/contradiction-finder',
+    liveUrl: 'https://zenithal-410.github.io/contradiction-finder/',
     featured: false
   },
 {
@@ -185,8 +190,8 @@ export const projects = [
     description: 'Detects cognitive biases in text — bias maps, explorer, and detection timeline. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/cognitive-bias-detector',
-    liveUrl: 'https://adineo-cmd2.github.io/cognitive-bias-detector/',
+    githubUrl: 'https://github.com/zenithal-410/cognitive-bias-detector',
+    liveUrl: 'https://zenithal-410.github.io/cognitive-bias-detector/',
     featured: false
   },
 {
@@ -194,8 +199,8 @@ export const projects = [
     description: 'Analyzes code and proposes measured optimizations — impact estimates, diff preview, applied history. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai', 'devtools'],
-    githubUrl: 'https://github.com/adineo-cmd2/code-optimizer',
-    liveUrl: 'https://adineo-cmd2.github.io/code-optimizer/',
+    githubUrl: 'https://github.com/zenithal-410/code-optimizer',
+    liveUrl: 'https://zenithal-410.github.io/code-optimizer/',
     featured: false
   },
 {
@@ -203,8 +208,8 @@ export const projects = [
     description: 'Digs through codebase architecture — ingestion, dependency maps, Q&A, and archaeology reports. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai', 'devtools'],
-    githubUrl: 'https://github.com/adineo-cmd2/architecture-archaeologist',
-    liveUrl: 'https://adineo-cmd2.github.io/architecture-archaeologist/',
+    githubUrl: 'https://github.com/zenithal-410/architecture-archaeologist',
+    liveUrl: 'https://zenithal-410.github.io/architecture-archaeologist/',
     featured: false
   },
 {
@@ -212,8 +217,8 @@ export const projects = [
     description: 'AI showrunner for serialized fiction — living story bible, continuity tracking, episode drafting. FastAPI + Astro.',
     tags: ['FastAPI', 'Astro', 'Python'],
     categories: ['ai'],
-    githubUrl: 'https://github.com/adineo-cmd2/ai-showrunner',
-    liveUrl: 'https://adineo-cmd2.github.io/ai-showrunner/',
+    githubUrl: 'https://github.com/zenithal-410/ai-showrunner',
+    liveUrl: 'https://zenithal-410.github.io/ai-showrunner/',
     featured: false
   },
 {
@@ -221,7 +226,7 @@ export const projects = [
     description: 'Shared front door for ten reasoning instruments — one portal, ten separate apps, no shared data.',
     tags: ['JavaScript'],
     categories: ['web'],
-    githubUrl: 'https://github.com/adineo-cmd2/atrium',
+    githubUrl: 'https://github.com/zenithal-410/atrium',
     liveUrl: null,
     featured: false
   },
@@ -230,7 +235,7 @@ export const projects = [
     description: 'OpenWrt port for D-Link DIR-825 G1 (Realtek RTL8197DN) — device files, flash format RE, tooling, and full engineering log.',
     tags: ['OpenWrt', 'Python', 'Embedded'],
     categories: ['devtools'],
-    githubUrl: 'https://github.com/adineo-cmd/dir825g1-openwrt',
+    githubUrl: 'https://github.com/zenithal-409/dir825g1-openwrt',
     liveUrl: null,
     featured: false
   },
@@ -239,8 +244,8 @@ export const projects = [
     description: 'Open-source firmware & blob research for every device class — phones, TVs, SBCs, devkits.',
     tags: ['HTML', 'Firmware', 'OpenWrt', 'Linux'],
     categories: ['devtools', 'knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/open-device',
-    liveUrl: 'https://adineo-cmd.github.io/open-device/',
+    githubUrl: 'https://github.com/zenithal-409/open-device',
+    liveUrl: 'https://zenithal-409.github.io/open-device/',
     featured: true
   },
 {
@@ -248,8 +253,8 @@ export const projects = [
     description: 'A free photography and crafts reference library — a full photography wing plus eleven field studios. Pure static, no build step.',
     tags: ['HTML', 'Static Site'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/the-open-studio',
-    liveUrl: 'https://adineo-cmd.github.io/the-open-studio/',
+    githubUrl: 'https://github.com/zenithal-409/the-open-studio',
+    liveUrl: 'https://zenithal-409.github.io/the-open-studio/',
     featured: false
   },
 {
@@ -257,8 +262,8 @@ export const projects = [
     description: 'A free reference library for every sport — 119+ dedicated sport guides in one pure-static wiki.',
     tags: ['Python', 'Static Site'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/the-open-arena',
-    liveUrl: 'https://adineo-cmd.github.io/the-open-arena/',
+    githubUrl: 'https://github.com/zenithal-409/the-open-arena',
+    liveUrl: 'https://zenithal-409.github.io/the-open-arena/',
     featured: false
   },
 {
@@ -266,8 +271,8 @@ export const projects = [
     description: 'A complete offline-capable survival field guide — shelter, water, fire, first aid, navigation, gear, and a self-quiz. Pure static.',
     tags: ['HTML', 'Offline'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/survival-field-guide',
-    liveUrl: 'https://adineo-cmd.github.io/survival-field-guide/',
+    githubUrl: 'https://github.com/zenithal-409/survival-field-guide',
+    liveUrl: 'https://zenithal-409.github.io/survival-field-guide/',
     featured: false
   },
 {
@@ -275,8 +280,8 @@ export const projects = [
     description: 'A registry of every skill humanity has ever mastered — skills.sh-style directory. Static, no tracking.',
     tags: ['JavaScript', 'Static Site'],
     categories: ['knowledge', 'web'],
-    githubUrl: 'https://github.com/adineo-cmd/human-skills',
-    liveUrl: 'https://adineo-cmd.github.io/human-skills/',
+    githubUrl: 'https://github.com/zenithal-409/human-skills',
+    liveUrl: 'https://zenithal-409.github.io/human-skills/',
     featured: false
   },
 {
@@ -284,8 +289,8 @@ export const projects = [
     description: 'A free martial arts reference library — styles, kata, ranks, terminology, syllabi, and sparring guides across 15 pages. Pure static.',
     tags: ['HTML', 'Static Site'],
     categories: ['knowledge'],
-    githubUrl: 'https://github.com/adineo-cmd/the-open-dojo',
-    liveUrl: 'https://adineo-cmd.github.io/the-open-dojo/',
+    githubUrl: 'https://github.com/zenithal-409/the-open-dojo',
+    liveUrl: 'https://zenithal-409.github.io/the-open-dojo/',
     featured: false
   },
 {
@@ -293,7 +298,7 @@ export const projects = [
     description: 'Harness-agnostic agentic coding setup — universal rules, agents, skills, MCP hub wiring, and two-account git identity. Works with any AI coding agent.',
     tags: ['Python', 'MCP', 'AI Agents'],
     categories: ['devtools', 'ai'],
-    githubUrl: 'https://github.com/adineo-cmd/agentic-workflow',
+    githubUrl: 'https://github.com/zenithal-409/agentic-workflow',
     liveUrl: null,
     featured: false
   },
@@ -302,7 +307,7 @@ export const projects = [
     description: 'Portable bash-core dotfiles for Linux, macOS, and WSL — zero-dependency install.',
     tags: ['Bash', 'Linux', 'Neovim'],
     categories: ['devtools'],
-    githubUrl: 'https://github.com/adineo-cmd/dotfiles',
+    githubUrl: 'https://github.com/zenithal-409/dotfiles',
     liveUrl: null,
     featured: false
   },
@@ -311,7 +316,7 @@ export const projects = [
     description: 'Clean-room reimplementation of OEM Android skins (HyperOS, ColorOS, realme UI, One UI) — spec-first, original assets only.',
     tags: ['Kotlin', 'Android'],
     categories: ['devtools'],
-    githubUrl: 'https://github.com/adineo-cmd/openstock',
+    githubUrl: 'https://github.com/zenithal-409/openstock',
     liveUrl: null,
     featured: false
   },
@@ -320,7 +325,7 @@ export const projects = [
     description: 'Machine learning prediction pipeline — training, calibration, evaluation, and inference with a CLI and app interface.',
     tags: ['Python', 'Machine Learning'],
     categories: ['ml'],
-    githubUrl: 'https://github.com/adineo-cmd/cloud_predict',
+    githubUrl: 'https://github.com/zenithal-409/cloud_predict',
     liveUrl: null,
     featured: false
   },
@@ -329,7 +334,7 @@ export const projects = [
     description: 'AI-Based Mental Wellness Assistance System.',
     tags: ['Python', 'Machine Learning', 'Wellness'],
     categories: ['ai', 'ml'],
-    githubUrl: 'https://github.com/adineo-cmd/mindfulai',
+    githubUrl: 'https://github.com/zenithal-409/mindfulai',
     liveUrl: null,
     featured: true
   }
