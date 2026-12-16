@@ -141,49 +141,37 @@ export const photosData = {
           "camera": "Realme 13 5G",
           "icon": "📷"
 },
-        { 
-          src: "/images/photos/2026/sunrise-mountains.jpg", 
-          alt: "Sunrise Over the Mountains",
+        {          alt: "Sunrise Over the Mountains",
           description: "Golden hour at the hilltop, first light.",
           category: "landscape",
           camera: "Realme 13 5G",
           icon: "🌄"
         },
-        { 
-          src: "/images/photos/2026/city-skyline.jpg", 
-          alt: "City Skyline at Dusk",
+        {          alt: "City Skyline at Dusk",
           description: "The city never really sleeps, even at dusk.",
           category: "urban",
           camera: "Realme 13 5G",
           icon: "🌆"
         },
-        { 
-          src: "/images/photos/2026/street-market.jpg", 
-          alt: "Street Market Morning",
+        {          alt: "Street Market Morning",
           description: "Colours and chaos of a Sunday bazaar.",
           category: "street",
           camera: "Realme 13 5G",
           icon: "🏪"
         },
-        { 
-          src: "/images/photos/2026/rain-glass.jpg", 
-          alt: "Rain on Glass",
+        {          alt: "Rain on Glass",
           description: "The window and the world outside blurred into one.",
           category: "abstract",
           camera: "Realme 13 5G",
           icon: "🌧️"
         },
-        { 
-          src: "/images/photos/2026/temple-steps.jpg", 
-          alt: "Old Temple Steps",
+        {          alt: "Old Temple Steps",
           description: "Ancient stones worn smooth by a million footsteps.",
           category: "architecture",
           camera: "Realme 13 5G",
           icon: "🏛️"
         },
-        { 
-          src: "/images/photos/2026/campus-night.jpg", 
-          alt: "Campus at Night",
+        {          alt: "Campus at Night",
           description: "The library glowing through the dark.",
           category: "urban",
           camera: "Realme 13 5G",
@@ -211,33 +199,25 @@ export const photosData = {
           "camera": "Realme 13 5G",
           "icon": "📷"
 },
-        { 
-          src: "/images/photos/2025/winter-fog.jpg", 
-          alt: "Winter Fog on the Lake",
+        {          alt: "Winter Fog on the Lake",
           description: "A cold morning, everything wrapped in white.",
           category: "landscape",
           camera: "Realme 13 5G",
           icon: "🌫️"
         },
-        { 
-          src: "/images/photos/2025/monsoon-puddle.jpg", 
-          alt: "Monsoon Puddle Reflection",
+        {          alt: "Monsoon Puddle Reflection",
           description: "A whole sky, captured in six inches of water.",
           category: "abstract",
           camera: "Realme 13 5G",
           icon: "🪞"
         },
-        { 
-          src: "/images/photos/2025/train-platform.jpg", 
-          alt: "Evening Train Platform",
+        {          alt: "Evening Train Platform",
           description: "The blur of people going somewhere.",
           category: "street",
           camera: "Realme 13 5G",
           icon: "🚉"
         },
-        { 
-          src: "/images/photos/2025/rooftop-sunset.jpg", 
-          alt: "Rooftop at Sunset",
+        {          alt: "Rooftop at Sunset",
           description: "End of day, city shrinking below.",
           category: "urban",
           camera: "Realme 13 5G",

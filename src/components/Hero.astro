@@ -7,7 +7,7 @@ import SocialLinks from './SocialLinks.astro';
   id="home"
   class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden"
   style={{
-    backgroundImage: `url('/images/gruvbox_spac.webp')`,
+    backgroundImage: `url('${import.meta.env.BASE_URL}images/gruvbox_spac.webp')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -32,7 +32,7 @@ import SocialLinks from './SocialLinks.astro';
   </div>
 </section>
 
-<style define:vars={{ backgroundImage: `url('/images/gruvbox_spac.jpg')` }}>
+<style define:vars={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/gruvbox_spac.webp')` }}>
   section {
     background-image: var(--backgroundImage);
   }

@@ -65,7 +65,7 @@ const root = import.meta.env.BASE_URL.replace(/\/+$/, '') || '';
     <div
       class="archive-root min-h-screen bg-[#1d2021] text-[#ebdbb2] relative"
       style={{
-        backgroundImage: `url('/images/debian_grey_swirl.webp')`,
+        backgroundImage: `url('${import.meta.env.BASE_URL}images/debian_grey_swirl.webp')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
