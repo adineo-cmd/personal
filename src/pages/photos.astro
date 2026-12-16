@@ -51,29 +51,6 @@ import { photosData } from '../data/photos.js';
           </div>
         </header>
 
-        {/* Equipment Timeline */}
-        <div class="mt-13">
-          <div class="flex items-center gap-3.5 pb-3.5 border-b border-[#3c3836] mb-5">
-            <span>📷</span>
-            <h2 class="font-serif text-[22px] font-bold text-[#fbf1c7] tracking-[-0.01em]">Equipment Timeline</h2>
-            <div class="flex-1 h-px bg-gradient-to-r from-[#3c3836] to-transparent"></div>
-          </div>
-          
-          <div class="flex gap-0 overflow-x-auto pb-2">
-            {photosData.equipment.map((item, index) => (
-              <div key={index} class="bg-[#3c3836] border border-[#3c3836] p-4 min-w-[160px] relative hover:bg-[#282828] hover:border-[#3c3836] transition-all cursor-default flex-shrink-0">
-                <div class="absolute top-0 left-0 right-0 h-0.5 bg-[#8ec07c]"></div>
-                {index < photosData.equipment.length - 1 && (
-                  <span class="absolute right-[-12px] top-1/2 -translate-y-1/2 text-[#504945] text-[12px]">→</span>
-                )}
-                <div class="font-mono text-[10px] text-[#8ec07c] tracking-[0.12em] mb-1.5">{item.period}</div>
-                <div class="font-serif text-base font-bold text-[#fbf1c7] mb-1">{item.gear}</div>
-                <div class="text-[11px] text-[#928374] italic">{item.type}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Toolbar */}
         <div class="flex items-center gap-2 flex-wrap mt-12">
           <div class="flex-1 min-w-[200px] relative">
