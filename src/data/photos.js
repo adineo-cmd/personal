@@ -2,7 +2,7 @@ export const photosData = {
   "description": "A visual diary of moments captured through the lens. Organized by year, these photographs document my journey, travels, and everyday life.",
   "lastUpdated": "December 15, 2026",
   "stats": {
-    "totalPhotos": "8",
+    "totalPhotos": "5",
     "activeYears": "2",
     "categories": "3",
     "cameras": "1"
@@ -29,30 +29,6 @@ export const photosData = {
           "src": "/images/photos/2026/durga-pandal-wide.jpg",
           "alt": "Durga Puja Pandal",
           "description": "The goddess in her full glory, peacock backdrop.",
-          "category": "festival",
-          "camera": "Realme 13 5G",
-          "icon": "📷"
-        },
-        {
-          "src": "/images/photos/2026/durga-yellow-pandal.jpg",
-          "alt": "Yellow Drape Pandal",
-          "description": "Golden curtains and the waiting crowd.",
-          "category": "festival",
-          "camera": "Realme 13 5G",
-          "icon": "📷"
-        },
-        {
-          "src": "/images/photos/2026/durga-crowd.jpg",
-          "alt": "Before the Idol",
-          "description": "Silhouettes of devotees before Maa Durga.",
-          "category": "festival",
-          "camera": "Realme 13 5G",
-          "icon": "📷"
-        },
-        {
-          "src": "/images/photos/2026/durga-white-dome.jpg",
-          "alt": "The White Dome",
-          "description": "A dome of white over the goddess.",
           "category": "festival",
           "camera": "Realme 13 5G",
           "icon": "📷"
