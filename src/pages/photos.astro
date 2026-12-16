@@ -51,21 +51,6 @@ import { photosData } from '../data/photos.js';
           </div>
         </header>
 
-        {/* Film Strip Decoration */}
-        <div class="flex gap-0.5 mt-9 overflow-hidden h-12 bg-[#3c3836] border border-[#3c3836] px-3 items-center">
-          <div class="w-3.5 h-5 rounded-sm bg-[#3c3836] flex-shrink-0"></div>
-          <div class="w-3.5 h-5 rounded-sm bg-[#3c3836] flex-shrink-0"></div>
-          <span class="font-mono text-[9px] text-[#928374] tracking-[0.15em] px-3 whitespace-nowrap">ROLL 001</span>
-          {photosData.filmRoll.map((frame) => (
-            <div class="flex-1 h-8 bg-gradient-to-br from-[#504945] to-[#3c3836] border border-[#3c3836] font-mono text-[7px] text-[#928374] flex items-center justify-center tracking-[0.08em]">
-              {frame}
-            </div>
-          ))}
-          <span class="font-mono text-[9px] text-[#928374] tracking-[0.15em] px-3 whitespace-nowrap">REALME 13 5G</span>
-          <div class="w-3.5 h-5 rounded-sm bg-[#3c3836] flex-shrink-0"></div>
-          <div class="w-3.5 h-5 rounded-sm bg-[#3c3836] flex-shrink-0"></div>
-        </div>
-
         {/* Equipment Timeline */}
         <div class="mt-13">
           <div class="flex items-center gap-3.5 pb-3.5 border-b border-[#3c3836] mb-5">
@@ -154,13 +139,19 @@ import { photosData } from '../data/photos.js';
       <button id="lbClose" type="button" aria-label="Close photo viewer" class="absolute top-4 right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full border border-white/25 bg-black/50 text-white text-2xl leading-none hover:border-[#8ec07c] hover:text-[#8ec07c] transition-colors cursor-pointer">&times;</button>
       <button id="lbPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full border border-white/25 bg-black/50 text-white text-2xl leading-none hover:border-[#8ec07c] hover:text-[#8ec07c] transition-colors cursor-pointer">&lsaquo;</button>
       <figure class="flex max-h-full w-full max-w-6xl flex-col items-center">
-        <div id="lbScroll" class="flex max-h-[76vh] w-full items-center justify-center overflow-auto">
-          <img id="lbImg" src="" alt="" class="max-h-[76vh] w-auto cursor-zoom-in object-contain">
+        <div id="lbScroll" class="flex max-h-[76vh] w-full items-center justify-center overflow-hidden select-none touch-none">
+          <img id="lbImg" src="" alt="" draggable="false" class="max-h-[76vh] w-auto cursor-zoom-in object-contain">
         </div>
         <figcaption class="mt-4 text-center">
           <div id="lbTitle" class="font-serif text-xl font-bold text-[#fbf1c7]"></div>
           <div id="lbMeta" class="mt-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[#a89984]"></div>
           <p id="lbDesc" class="mt-2 text-sm italic text-[#a89984]"></p>
+          <div class="mt-3 flex items-center justify-center gap-2">
+            <button id="lbZoomOut" type="button" aria-label="Zoom out" class="px-3 py-1.5 rounded-full border border-white/25 bg-black/50 text-white text-sm leading-none hover:border-[#8ec07c] hover:text-[#8ec07c] transition-colors cursor-pointer">&minus;</button>
+            <button id="lbZoomReset" type="button" class="px-3 py-1.5 rounded-full border border-white/25 bg-black/50 text-white text-[11px] font-mono tracking-[0.08em] uppercase hover:border-[#8ec07c] hover:text-[#8ec07c] transition-colors cursor-pointer">Reset</button>
+            <button id="lbZoomIn" type="button" aria-label="Zoom in" class="px-3 py-1.5 rounded-full border border-white/25 bg-black/50 text-white text-sm leading-none hover:border-[#8ec07c] hover:text-[#8ec07c] transition-colors cursor-pointer">+</button>
+          </div>
+          <div class="mt-2 font-mono text-[9px] tracking-[0.12em] uppercase text-white/40">Click image to zoom · drag to pan · scroll to zoom</div>
         </figcaption>
       </figure>
       <button id="lbNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full border border-white/25 bg-black/50 text-white text-2xl leading-none hover:border-[#8ec07c] hover:text-[#8ec07c] transition-colors cursor-pointer">&rsaquo;</button>
@@ -237,7 +228,6 @@ import { photosData } from '../data/photos.js';
       let currentView = 'grid';
       let currentList = [];
       let lbIndex = 0;
-      let lbZoomed = false;
       
       function getFilteredPhotos() {
         if (!PHOTOS_DATA) return [];
@@ -351,13 +341,42 @@ import { photosData } from '../data/photos.js';
       const lbMeta = document.getElementById('lbMeta');
       const lbDesc = document.getElementById('lbDesc');
       const lbScroll = document.getElementById('lbScroll');
+      let lbScale = 1, lbTx = 0, lbTy = 0, lbDrag = null;
 
+      function applyLbTransform() {
+        lbScale = Math.min(5, Math.max(1, lbScale));
+        if (lbScale === 1) { lbTx = 0; lbTy = 0; }
+        if (lbImg && lbScroll && lbScale > 1) {
+          const maxTx = Math.max(0, (lbImg.offsetWidth * lbScale - lbScroll.clientWidth) / 2);
+          const maxTy = Math.max(0, (lbImg.offsetHeight * lbScale - lbScroll.clientHeight) / 2);
+          lbTx = Math.min(maxTx, Math.max(-maxTx, lbTx));
+          lbTy = Math.min(maxTy, Math.max(-maxTy, lbTy));
+        }
+        if (lbImg) {
+          lbImg.style.transform = `translate(${lbTx}px, ${lbTy}px) scale(${lbScale})`;
+          lbImg.style.cursor = lbDrag ? 'grabbing' : lbScale > 1 ? 'grab' : 'zoom-in';
+        }
+      }
+      function zoomLbAt(clientX, clientY, factor) {
+        if (!lbImg || !lbScroll) return;
+        const rect = lbScroll.getBoundingClientRect();
+        const cx = clientX - (rect.left + rect.width / 2);
+        const cy = clientY - (rect.top + rect.height / 2);
+        const old = lbScale;
+        const next = Math.min(5, Math.max(1, lbScale * factor));
+        if (next === old) return;
+        const px = (cx - lbTx) / old;
+        const py = (cy - lbTy) / old;
+        lbScale = next;
+        lbTx = cx - px * next;
+        lbTy = cy - py * next;
+        applyLbTransform();
+      }
+      function resetLbZoom() { lbScale = 1; lbTx = 0; lbTy = 0; applyLbTransform(); }
       function showLightboxPhoto() {
         const photo = currentList[lbIndex];
         if (!photo) return;
-        lbZoomed = false;
-        if (lbImg) { lbImg.style.maxHeight = ''; lbImg.style.cursor = 'zoom-in'; }
-        if (lbScroll) { lbScroll.style.justifyContent = 'center'; lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0; }
+        resetLbZoom();
         lbImg.src = srcOf(photo);
         lbImg.alt = photo.alt;
         lbTitle.textContent = photo.alt;
@@ -386,13 +405,40 @@ import { photosData } from '../data/photos.js';
       document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
       document.getElementById('lbPrev')?.addEventListener('click', () => stepLightbox(-1));
       document.getElementById('lbNext')?.addEventListener('click', () => stepLightbox(1));
-      lbImg?.addEventListener('click', (e) => {
-        if (!lbImg.src) return;
-        lbZoomed = !lbZoomed;
-        lbImg.style.maxHeight = lbZoomed ? 'none' : '';
-        lbImg.style.cursor = lbZoomed ? 'zoom-out' : 'zoom-in';
-        if (lbScroll) lbScroll.style.justifyContent = lbZoomed ? 'flex-start' : 'center';
-        e.stopPropagation();
+      document.getElementById('lbZoomIn')?.addEventListener('click', () => {
+        const r = lbScroll?.getBoundingClientRect();
+        if (r) zoomLbAt(r.left + r.width / 2, r.top + r.height / 2, 1.4);
+      });
+      document.getElementById('lbZoomOut')?.addEventListener('click', () => {
+        const r = lbScroll?.getBoundingClientRect();
+        if (r) zoomLbAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.4);
+      });
+      document.getElementById('lbZoomReset')?.addEventListener('click', resetLbZoom);
+      lbImg?.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomLbAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+      }, { passive: false });
+      lbImg?.addEventListener('pointerdown', (e) => {
+        lbDrag = { x: e.clientX, y: e.clientY, tx: lbTx, ty: lbTy, moved: false };
+        lbImg.setPointerCapture?.(e.pointerId);
+        applyLbTransform();
+      });
+      lbImg?.addEventListener('pointermove', (e) => {
+        if (!lbDrag || lbScale <= 1) return;
+        const dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) lbDrag.moved = true;
+        lbTx = lbDrag.tx + dx;
+        lbTy = lbDrag.ty + dy;
+        applyLbTransform();
+      });
+      lbImg?.addEventListener('pointerup', (e) => {
+        const wasDrag = lbDrag?.moved;
+        lbDrag = null;
+        applyLbTransform();
+        if (wasDrag) return;
+        // plain click: toggle zoom at the clicked point
+        if (lbScale > 1) resetLbZoom();
+        else zoomLbAt(e.clientX, e.clientY, 2.5);
       });
       lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', (e) => {
@@ -400,6 +446,9 @@ import { photosData } from '../data/photos.js';
         if (e.key === 'Escape') closeLightbox();
         else if (e.key === 'ArrowLeft') stepLightbox(-1);
         else if (e.key === 'ArrowRight') stepLightbox(1);
+        else if (e.key === '+' || e.key === '=') { const r = lbScroll?.getBoundingClientRect(); if (r) zoomLbAt(r.left + r.width / 2, r.top + r.height / 2, 1.4); }
+        else if (e.key === '-') { const r = lbScroll?.getBoundingClientRect(); if (r) zoomLbAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.4); }
+        else if (e.key === '0') resetLbZoom();
       });
 
       function updateActiveButtons() {
